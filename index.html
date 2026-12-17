@@ -10,7 +10,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Nunito:wght@300;700;800&family=Open+Sans:wght@400;600;700&family=Oooh+Baby&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Nunito:wght@300;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Oooh+Baby&display=swap" rel="stylesheet">
 <style>
   :root{
     --blue:#3D79C1; --red:#DB4635; --navy:#1F2154; --tint:#E7EDF9;
@@ -127,143 +127,170 @@
   .sheet[data-size=small]{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);--pad:2.6mm;--nm:3.6mm;--desc:2.05mm;--logo:5.4mm}
   .sheet[data-size=xsmall]{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);--pad:1.6mm;--nm:2.4mm;--desc:1.6mm;--logo:3.6mm}
 
-  /* ---------- shared ---------- */
-  .ticket{position:relative;display:flex;flex-direction:column;background:#fff;border:.3mm solid #e6eaf3;border-radius:2mm;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ticketmain{flex:1;position:relative;display:flex;flex-direction:column;min-height:0}
-  .foldstrip{flex:0 0 auto;height:calc(var(--logo)*1.15);display:flex;align-items:center;justify-content:center;
-    border-bottom:.3mm dotted #c4cad9;color:#9aa0b5;font-family:var(--f-body);font-weight:700;
-    font-size:calc(var(--desc)*.8);letter-spacing:1.2px;text-transform:uppercase;text-align:center;padding:0 var(--pad)}
+  /* ================= TICKETS (v1.46 design system) =================
+     Every label is a vertical stack of zones that never overlap:
+       fold strip > header > name > PRICE (fills what is left) > savings > footer
+     Nothing is absolutely positioned over text. The price is sized to the
+     space its own zone has left (fitAllSync), names shrink before they clip. */
+  .ticket{position:relative;display:flex;flex-direction:column;background:#fff;border:.3mm solid #e3e7f0;border-radius:2mm;overflow:hidden;min-width:0;min-height:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticketmain{flex:1 1 0;position:relative;display:flex;flex-direction:column;min-height:0;min-width:0}
+  .foldstrip{flex:0 0 auto;height:calc(var(--logo)*1.05);display:flex;align-items:center;justify-content:center;
+    border-bottom:.3mm dashed #c4cad9;color:#9aa0b5;font-family:var(--f-body);font-weight:700;
+    font-size:calc(var(--desc)*.78);letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:0 var(--pad);background:#fff}
   .foldstrip .fh{white-space:nowrap}
-  .ticket.classic .foldstrip{border:.3mm dotted color-mix(in srgb, var(--deep) 32%, transparent);border-bottom:.3mm dotted color-mix(in srgb, var(--deep) 42%, transparent);border-radius:1.6mm 1.6mm 0 0}
-  .sheet[data-size=small] .foldstrip,.sheet[data-size=xsmall] .foldstrip{letter-spacing:.4px;font-size:calc(var(--desc)*.72)}
-  .fit{display:block;width:100%}
+  .sheet[data-size=small] .foldstrip,.sheet[data-size=xsmall] .foldstrip{letter-spacing:.04em;font-size:calc(var(--desc)*.72)}
+  .fit{display:flex;justify-content:center;width:100%;flex:0 0 auto}
   .auto{display:inline-block;white-space:nowrap;line-height:.8}
-  .bigprice,.pct,.mbig,.save-circ{font-family:var(--f-head)}
-  .cur{font-size:.4em;vertical-align:top;font-weight:700;margin-right:.4mm}
-  .cents{font-size:.44em;vertical-align:top;font-weight:800}
-  .ea{font-size:.26em;font-weight:700;letter-spacing:.4px;margin-left:.6mm;font-family:var(--f-body)}
-  .brand{font-family:var(--f-sub);font-weight:800;line-height:1.02;font-size:var(--nm);letter-spacing:-.2px}
-  .desc{font-family:var(--f-body);font-weight:600;line-height:1.12;font-size:var(--desc)}
-  .flash{align-self:flex-start;font-family:var(--f-sub);font-weight:800;font-size:var(--desc);text-transform:uppercase;padding:.3mm 2mm;border-radius:1mm;letter-spacing:.4px}
-  .save-circ{position:absolute;border-radius:50%;background:var(--acc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 0 0 .7mm #fff;z-index:3}
-  .save-circ .s{font-weight:700;letter-spacing:.3px}
-  .save-circ .a{font-weight:800}
-  .foot{display:flex;flex-direction:column;align-items:center;gap:.8mm;padding:0 var(--pad) var(--pad)}
-  .foot img.full{max-height:var(--logo);max-width:72%;width:auto}
-  .foot img.mark{display:none;max-height:var(--logo);width:auto}
-  .bc{width:100%}.bc svg{width:100%;max-height:7mm;height:auto;display:block}
-  .unitline{font-family:var(--f-body);font-size:var(--desc);color:var(--muted);font-weight:600}
-  .sheet[data-size=small] .foot img.full,.sheet[data-size=xsmall] .foot img.full{display:none}
-  .sheet[data-size=small] .foot img.mark,.sheet[data-size=xsmall] .foot img.mark{display:block}
-  .sheet[data-size=xsmall] .flash{display:none}
+  .cur{font-size:.4em;vertical-align:top;font-weight:700;margin-right:.03em}
+  .cents{font-size:.44em;vertical-align:top;font-weight:800;margin-left:.02em}
 
-  /* multibuy (decorative) + percent — shared visual */
-  .mbig{color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:.82}
-  .mbig .or{font-family:var(--f-body);font-weight:400;font-size:.26em;letter-spacing:.18em;color:var(--muted);margin-bottom:.06em}
-  .mbig .mrow{display:flex;align-items:center;gap:.05em}
-  .mbig .mstack{display:flex;flex-direction:column;align-items:center;line-height:.78}
-  .mbig .q{font-weight:800;font-size:.52em}
-  .mbig .for{font-family:var(--f-body);font-weight:400;font-size:.22em;letter-spacing:.18em;color:var(--muted)}
-  .mbig .p{font-weight:800;font-size:1em}
-  .mbig .p .cur{font-size:.48em;vertical-align:top;font-weight:700}
-  .pct{font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+  /* --- shared parts --- */
+  .l-name{flex:0 0 auto;display:flex;flex-direction:column;gap:calc(var(--pad)*.14);min-width:0}
+  .l-tag{align-self:flex-start;max-width:100%;overflow:hidden;white-space:nowrap;font-family:var(--f-sub);font-weight:800;text-transform:uppercase;letter-spacing:.07em;
+    font-size:calc(var(--desc)*.9);line-height:1.2;padding:.26em .85em;border-radius:99px;margin-bottom:calc(var(--pad)*.12);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .l-brand{font-family:var(--f-head);font-weight:800;font-size:var(--nm);line-height:1.16;letter-spacing:-.01em;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .l-desc{font-family:var(--f-body);font-weight:600;font-size:max(calc(var(--desc)*1.05),6.5pt);line-height:1.28;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .sheet[data-size=small] .l-desc,.sheet[data-size=xsmall] .l-desc{-webkit-line-clamp:2}
+  .sheet[data-size=xsmall] .l-brand{-webkit-line-clamp:1}
+  .l-mid{flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column;gap:calc(var(--pad)*.45)}
+  .l-hero{flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;overflow:hidden;gap:calc(var(--pad)*.22)}
+  .l-lbl{font-family:var(--f-sub);font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:calc(var(--desc)*1.02);line-height:1.1;white-space:nowrap}
+  .l-big{font-family:var(--f-head);font-weight:900;letter-spacing:-.02em;padding-top:.08em}
+  .l-big .pof{font-size:.4em;font-weight:800;letter-spacing:0;margin-left:.06em}
+  .l-refs{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.9em;font-family:var(--f-body);font-weight:700;font-size:max(calc(var(--desc)*1.08),6pt);line-height:1.3}
+  .l-refs .rl{font-weight:600}
+  .l-refs>span{white-space:nowrap}
+  .l-tagline{font-family:var(--f-feat);font-size:calc(var(--nm)*1.4);line-height:1.2}
+  .l-save{flex:0 0 auto;display:flex;align-items:stretch;justify-content:center;overflow:hidden;white-space:nowrap;font-family:var(--f-head);font-weight:900;line-height:1;
+    font-size:calc(var(--desc)*1.7);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .l-save .sv{display:flex;align-items:center;justify-content:center;padding:.42em .6em}
+  .l-save .sv2{font-weight:800}
+  .l-foot{flex:0 0 auto;display:flex;align-items:center;gap:calc(var(--pad)*.6);min-width:0}
+  .l-unit{flex:1 1 auto;min-width:16mm;font-family:var(--f-body);font-weight:600;color:#5d6178;font-size:max(calc(var(--desc)*.95),5.5pt);line-height:1.2}
+  .l-bc{flex:0 1 auto;width:clamp(20mm,40%,38mm);min-width:0}
+  .l-bc svg{display:block;width:100%;height:auto;max-height:calc(var(--logo)*1.15)}
+  .l-logo{flex:0 0 auto;height:calc(var(--logo)*.85);width:auto;display:block}
+  .l-logo.mark{display:none}
+  .sheet[data-size=small] .l-logo.full,.sheet[data-size=xsmall] .l-logo.full{display:none}
+  .sheet[data-size=small] .l-logo.mark,.sheet[data-size=xsmall] .l-logo.mark{display:block}
+  .sheet[data-size=xsmall] .l-foot{flex-wrap:wrap;row-gap:.6mm}
+  .sheet[data-size=xsmall] .l-bc{order:3;flex:1 0 100%;width:100%}
+  .sheet[data-size=xsmall] .l-bc svg{max-height:5.2mm}
+  /* landscape (2 per A4): name on the left, price on the right */
+  .sheet[data-size=large] .l-mid{flex-direction:row;align-items:stretch;gap:calc(var(--pad)*1.2)}
+  .sheet[data-size=large] .l-mid>.l-name{flex:0 0 38%;justify-content:center}
 
-  /* ---------- PROMO (50/50 coloured panel) ---------- */
-  .ticket.promo .hdr{flex:0 0 50%;background:var(--c);color:var(--on);padding:var(--pad);position:relative;display:flex;flex-direction:column;gap:.4mm;overflow:hidden}
-  .ticket.promo .flash{background:var(--on);color:var(--c)}
-  .ticket.promo .desc{opacity:.94}
-  .ticket.promo .bigprice{color:var(--on);font-weight:900;letter-spacing:-.5px}
-  .ticket.promo .refs{position:absolute;top:var(--pad);right:var(--pad);text-align:right;line-height:1.28;font-family:var(--f-body);font-weight:700;color:var(--on);font-size:calc(var(--desc)*1.05)}
-  .ticket.promo .refs .rl{opacity:.8;font-weight:600}
-  .ticket.promo .herowrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0}
-  .ticket.promo .herolbl{font-family:var(--f-sub);font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-size:calc(var(--desc)*.95);opacity:.9;margin-bottom:.3mm}
-  .ticket.promo .pricewrap{display:flex;align-items:center;justify-content:center;width:100%}
-  .ticket.promo .save-circ{right:calc(var(--pad)*1.2);top:50%;transform:translateY(-50%);width:calc(var(--nm)*5);height:calc(var(--nm)*5);box-shadow:0 0 0 1mm #fff}
-  .ticket.promo .save-circ .s{font-size:calc(var(--nm)*.82);margin-bottom:.5mm}
-  .ticket.promo .save-circ .a{font-size:calc(var(--nm)*1.5)}
-  .ticket.promo .lowerwrap{flex:0 0 50%;display:flex;flex-direction:column}
-  .ticket.promo .lower{flex:1;display:flex;align-items:center;justify-content:center;padding:var(--pad) var(--pad) 0;min-height:0}
-  .ticket.promo .tagline{font-family:var(--f-feat);color:var(--deep);line-height:1.15;letter-spacing:.5px}
+  /* --- PROMO 1 · Everyday: white ticket, colour header rule, price in the theme colour --- */
+  .ticket.classic{border-color:color-mix(in srgb,var(--c) 40%,#e3e7f0)}
+  .ticket.classic .ticketmain{border-top:calc(var(--pad)*.55) solid var(--c);padding:calc(var(--pad)*.8) var(--pad) var(--pad);gap:calc(var(--pad)*.5)}
+  .ticket.classic .p1head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--pad)*.6);min-width:0;
+    padding-bottom:calc(var(--pad)*.45);border-bottom:.3mm solid #e9ecf3}
+  .ticket.classic .p1head .l-logo{height:var(--logo)}
+  .ticket.classic .l-tag{background:var(--c);color:var(--on);margin:0;align-self:center;flex:0 1 auto}
+  .ticket.classic .l-brand{color:var(--ink)}
+  .ticket.classic .l-desc{color:#4f5469}
+  .ticket.classic .l-lbl{color:var(--acc)}
+  .ticket.classic .l-big{color:var(--deep)}
+  .ticket.classic .l-refs{color:#6b6f86}
+  .ticket.classic .l-tagline{color:var(--deep)}
+  .ticket.classic .l-save{background:var(--acc);color:#fff;border-radius:calc(var(--pad)*.5)}
+  .ticket.classic .l-save .sv+.sv{border-left:.35mm solid rgba(255,255,255,.55)}
 
-  .sheet[data-size=strip]{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(11,1fr);--pad:1.3mm;--nm:2mm;--desc:1.75mm;--logo:3mm}
-  .ticket.strip{flex-direction:row}
-  .ticket.strip .skeel{flex:0 0 1.5mm;background:var(--c);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ticket.strip .smain{flex:1;min-width:0;padding:1.1mm 1.6mm 1.2mm;display:flex;flex-direction:column}
-  .ticket.strip .shead{display:flex;align-items:center;gap:1.1mm;min-width:0}
-  .ticket.strip .smark{height:calc(var(--logo)*1.2);width:auto;flex:0 0 auto}
-  .ticket.strip .stext{min-width:0;flex:1}
-  .ticket.strip .sbrand{font-family:var(--f-sub);font-weight:800;color:var(--ink);font-size:calc(var(--desc)*1.5);line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ticket.strip .sdesc{font-family:var(--f-body);color:var(--muted);font-size:calc(var(--desc)*1.15);line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ticket.strip .sbot{flex:1;display:flex;align-items:flex-end;gap:1.4mm;min-height:0}
-  .ticket.strip .sleft{flex:1 1 44%;min-width:0;display:flex;flex-direction:column;gap:.4mm;justify-content:flex-end}
-  .ticket.strip .srefs{font-size:calc(var(--desc)*1.05);color:var(--muted);font-weight:700;font-family:var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ticket.strip .spct{font-size:calc(var(--desc)*1.05);color:var(--deep);font-weight:800;font-family:var(--f-sub)}
-  .ticket.strip .spricewrap{flex:0 0 54%;text-align:right;align-self:flex-end;min-width:0}
-  .ticket.strip .sherolbl{font-family:var(--f-sub);font-weight:800;font-size:calc(var(--desc)*.92);color:var(--deep);text-transform:uppercase;letter-spacing:.3px}
-  .ticket.strip .sbig{color:var(--navy);font-weight:900;font-family:var(--f-head);letter-spacing:-.3px}
-  .ticket.strip .sbig .sfor{font-weight:700;font-size:.42em;color:var(--muted);letter-spacing:.5px}
-  .ticket.strip .sunit{font-size:calc(var(--desc)*.95);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ticket.strip .bc svg{max-height:4.6mm}
-  .seg.dis{opacity:.45;pointer-events:none}
-  /* ---------- CAMPAIGN (poster) ----------
-     Coloured card: white name panel on top, centred hero price, orange SAVE bar at the foot,
-     then a white footer strip (unit price · barcode · logo). Nothing overlaps anything else. */
+  /* --- PROMO 2 · Colour block: colour panel with the price, savings row on white --- */
+  .ticket.promo .ticketmain{gap:0}
+  .ticket.promo .p2top{flex:1 1 0;min-height:0;display:flex;flex-direction:column;background:var(--c);color:var(--on);padding:var(--pad);gap:calc(var(--pad)*.4)}
+  .ticket.promo .l-tag{background:var(--on);color:var(--c)}
+  .ticket.promo .l-big{color:var(--on)}
+  .ticket.promo .l-lbl,.ticket.promo .l-refs{opacity:.92}
+  .ticket.promo .l-save{background:#fff;color:var(--acc);gap:calc(var(--pad)*.5);padding:calc(var(--pad)*.55) var(--pad) 0}
+  .ticket.promo .l-save .sv:first-child{background:var(--acc);color:#fff;border-radius:99px;padding:.4em .95em}
+  .ticket.promo .l-save .sv2{padding:.4em 0;font-weight:900}
+  .ticket.promo .p2bot{flex:0 0 auto;padding:calc(var(--pad)*.6) var(--pad) calc(var(--pad)*.8)}
+  .ticket.promo .l-tagline{color:var(--on)}
+
+  /* --- PROMO 3 · Campaign: coloured card, white name panel, orange savings bar --- */
   .ticket.poster .ticketmain{padding:calc(var(--pad)*.55);gap:calc(var(--pad)*.45)}
-  .ticket.poster .pcard{flex:1;position:relative;background:var(--c);color:var(--on);border-radius:calc(var(--pad)*.9);display:flex;flex-direction:column;overflow:hidden;min-height:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ticket.poster .ppanel{flex:0 0 auto;background:#fff;margin:calc(var(--pad)*.65) calc(var(--pad)*.65) 0;border-radius:calc(var(--pad)*.6);padding:calc(var(--pad)*.75) calc(var(--pad)*.9);display:flex;flex-direction:column;gap:.5mm;min-width:0}
-  .ticket.poster .pflash{align-self:flex-start;background:var(--acc);color:#fff;font-family:var(--f-sub);font-weight:800;font-size:calc(var(--desc)*.95);line-height:1.2;text-transform:uppercase;letter-spacing:.06em;padding:.2em .75em;border-radius:99px;margin-bottom:.6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ticket.poster .pbrand{font-family:var(--f-head);font-weight:800;color:var(--ink);font-size:calc(var(--nm)*1.12);line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere}
-  .ticket.poster .pdesc{font-family:var(--f-body);font-weight:600;color:#3A3F4A;font-size:max(calc(var(--desc)*1.1),6.5pt);line-height:1.25}
-  .ticket.poster .phero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--pad)*.5) calc(var(--pad)*.9);min-height:0;gap:calc(var(--pad)*.2)}
-  .ticket.poster .plbl{font-family:var(--f-sub);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:calc(var(--desc)*1.05);line-height:1.1;opacity:.92}
-  .ticket.poster .pbig{font-family:var(--f-head);font-weight:900;letter-spacing:-.02em;color:var(--on)}
-  .ticket.poster .pbig .pof{font-size:.42em;font-weight:800;letter-spacing:0}
-  .ticket.poster .psub{font-family:var(--f-body);font-weight:700;font-size:calc(var(--desc)*1.15);line-height:1.3;opacity:.92}
-  .ticket.poster .psub s{opacity:.85}
-  .ticket.poster .psave{flex:0 0 auto;background:#F69D34;color:#1F2154;text-align:center;font-family:var(--f-head);font-weight:900;font-size:calc(var(--desc)*1.75);line-height:1;letter-spacing:.01em;padding:.42em calc(var(--pad)*.6);white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ticket.poster.warmcard .psave{background:var(--acc);color:#fff}
-  .ticket.poster .psave .pdot{opacity:.55;margin:0 .35em;font-weight:700}
-  .ticket.poster .psave .pctx{font-weight:800}
-  .ticket.poster .punder{flex:0 0 auto;display:flex;align-items:center;gap:calc(var(--pad)*.6);padding:0 calc(var(--pad)*.35);min-height:var(--logo)}
-  .ticket.poster .punder .unitline{flex:0 1 auto;min-width:0;color:var(--muted);font-size:calc(var(--desc)*.95);white-space:nowrap}
-  .ticket.poster .punder .bc{flex:0 1 38%;min-width:0;margin-left:auto}
-  .ticket.poster .punder .bc svg{max-height:calc(var(--logo)*1.05)}
-  .ticket.poster .punder img{height:calc(var(--logo)*.82);width:auto;margin-left:auto;flex:0 0 auto}
-  .ticket.poster .punder .bc+img{margin-left:0}
-  .ticket.poster .punder img.full{display:block}.ticket.poster .punder img.mark{display:none}
-  .sheet[data-size=small] .ticket.poster .punder img.full,.sheet[data-size=xsmall] .ticket.poster .punder img.full{display:none}
-  .sheet[data-size=small] .ticket.poster .punder img.mark,.sheet[data-size=xsmall] .ticket.poster .punder img.mark{display:block}
-  .sheet[data-size=xsmall] .ticket.poster .pdesc,.sheet[data-size=small] .ticket.poster .pdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .sheet[data-size=xsmall] .ticket.poster .punder .bc{display:none}
+  .ticket.poster .pcard{flex:1 1 0;min-height:0;background:var(--c);color:var(--on);border-radius:calc(var(--pad)*.9);display:flex;flex-direction:column;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket.poster .l-mid{padding:calc(var(--pad)*.65) calc(var(--pad)*.65) calc(var(--pad)*.5)}
+  .ticket.poster .l-name{background:#fff;border-radius:calc(var(--pad)*.6);padding:calc(var(--pad)*.7) calc(var(--pad)*.85)}
+  .ticket.poster .l-tag{background:var(--acc);color:#fff}
+  .ticket.poster .l-brand{color:var(--ink)}
+  .ticket.poster .l-desc{color:#3A3F4A}
+  .ticket.poster .l-big{color:var(--on)}
+  .ticket.poster .l-lbl,.ticket.poster .l-refs{opacity:.94}
+  .ticket.poster .l-tagline{color:var(--on)}
+  .ticket.poster .l-save{background:#F69D34;color:#1F2154}
+  .ticket.poster.warmcard .l-save{background:var(--acc);color:#fff}
+  .ticket.poster .l-save .sv{padding:.45em .25em}
+  .ticket.poster .l-save .pdot{display:flex;align-items:center;opacity:.55;padding:0 .3em;font-weight:700}
+  .ticket.poster .l-foot{padding:0 calc(var(--pad)*.35)}
 
-  /* ---------- CLASSIC ---------- */
-  .ticket.classic{background:transparent;border:none;border-radius:0;overflow:visible}
-  .ticket.classic .clsvg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
-  .ticket.classic .clsvg path{fill:none;stroke:var(--deep);stroke-opacity:.4;stroke-width:1.5;vector-effect:non-scaling-stroke}
-  .ticket.classic .clsvg .cdot{fill:var(--acc);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ticket.classic .clhead{padding:var(--pad) var(--pad) .5mm;display:flex;align-items:center;justify-content:flex-start;position:relative;z-index:1}
-  .ticket.classic .clhead img.full{max-height:calc(var(--logo)*.95);max-width:54%}
-  .ticket.classic .clhead img.mark{display:none;max-height:calc(var(--logo)*.95)}
-  .sheet[data-size=small] .ticket.classic .clhead img.full,.sheet[data-size=xsmall] .ticket.classic .clhead img.full{display:none}
-  .sheet[data-size=small] .ticket.classic .clhead img.mark,.sheet[data-size=xsmall] .ticket.classic .clhead img.mark{display:block}
-  .ticket.classic .body{flex:1;display:flex;flex-direction:column;padding:.5mm var(--pad) 1.5mm;text-align:left;position:relative;z-index:1}
-  .ticket.classic .flash{align-self:flex-start;background:var(--c);color:var(--on);margin-bottom:1mm;border-radius:100px;padding:.7mm 3.6mm}
-  .ticket.classic .brand{color:var(--ink)}
-  .ticket.classic .desc{color:var(--muted);margin-bottom:.5mm}
-  .ticket.classic .pricezone{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.3mm;min-height:0}
-  .ticket.classic .pricezone.hasmulti{justify-content:flex-start;padding-top:1mm}
-  .ticket.classic .pricezone.hasmulti .mbandwrap{margin-top:auto}
-  .ticket.classic .pctoff{font-family:var(--f-head);font-weight:900;color:var(--deep);font-size:calc(var(--desc)*2.7);line-height:.9;letter-spacing:-.5px;margin-bottom:.5mm}
-  .ticket.classic .refp{font-family:var(--f-body);font-size:calc(var(--desc)*1.2);color:var(--muted);font-weight:700;line-height:1.3}
-  .ticket.classic .refp .rlbl{font-weight:600}
-  .ticket.classic .herolbl{font-family:var(--f-sub);font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--deep);font-size:calc(var(--desc)*.95);margin-top:.6mm}
-  .ticket.classic .bigprice{color:var(--navy);font-weight:900;letter-spacing:-.5px}
-  .ticket.classic .mbig{color:var(--navy)}
-  .ticket.classic .mbandwrap{margin-top:.6mm}
-  .ticket.classic .unitline{color:var(--muted);text-align:center}
-  .ticket.classic .savebar{display:block;width:100%;text-align:center;background:var(--acc);color:#fff;font-family:var(--f-head);font-weight:800;
-    padding:1mm 0;border-radius:1.5mm;letter-spacing:.3px;font-size:calc(var(--desc)*1.7);margin-top:1.5mm;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* --- SHELF 1 · strip: name across the top, details left, price right, colour keel --- */
+  .sheet[data-size=strip]{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(11,1fr);--pad:1.3mm;--nm:2mm;--desc:1.75mm;--logo:3mm}
+  .ticket.strip{flex-direction:row;border-radius:1.4mm}
+  .ticket.strip .skeel{flex:0 0 1.6mm;background:var(--c);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket.strip .smain{flex:1 1 0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,47%);grid-template-rows:auto minmax(0,1fr);column-gap:1.2mm;row-gap:.5mm;padding:.9mm 1.4mm .9mm 1.5mm}
+  .ticket.strip .shead{grid-column:1/3;display:flex;align-items:flex-start;gap:.9mm;min-width:0}
+  .ticket.strip .smark{height:3.1mm;width:auto;flex:0 0 auto;margin-top:.2mm}
+  .ticket.strip .stext{min-width:0;flex:1 1 0}
+  .ticket.strip .sbrow{display:flex;align-items:center;gap:1.2mm;min-width:0}
+  .ticket.strip .sbrow .sbrand{flex:1 1 0;min-width:0}
+  .ticket.strip .sbrand{font-family:var(--f-head);font-weight:800;color:var(--ink);font-size:2.6mm;line-height:1.15;white-space:nowrap;overflow:hidden}
+  .ticket.strip .sdesc{font-family:var(--f-body);font-weight:600;color:#4f5469;font-size:1.95mm;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ticket.strip .sleft{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.35mm;overflow:hidden}
+  .ticket.strip .sinfo{font-family:var(--f-body);font-weight:700;color:#5d6178;font-size:1.8mm;line-height:1.15;white-space:nowrap;overflow:hidden;flex:0 0 auto}
+  .ticket.strip .sinfo.u{font-weight:600}
+  .ticket.strip .sinfo b{color:var(--acc);font-weight:800}
+  .ticket.strip .stg{flex:0 0 auto;align-self:center;max-width:48%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--c);color:var(--on);border-radius:99px;padding:.25mm 1.2mm;font-family:var(--f-sub);font-weight:800;font-size:1.5mm;line-height:1.2;text-transform:uppercase;letter-spacing:.04em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket.strip .bc svg{display:block;width:100%;height:4.4mm}
+  .ticket.strip .sprice{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:safe flex-end;overflow:hidden;gap:.5mm}
+  .ticket.strip .sprice .fit{justify-content:flex-end}
+  .ticket.strip .slbl{font-family:var(--f-sub);font-weight:800;font-size:1.6mm;line-height:1;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+  .ticket.strip .l-big{color:var(--deep)}
+  .sheet[data-size=large] .ticket.poster .l-mid>.l-name{align-self:center}
+
+  /* --- PROMO 4 · Swing tag (brand guide p26/32): blue hanging panel, white card, red Save dot, logo-frame notch --- */
+  .ticket.swing{--n:calc(var(--nm)*2.7);--r:calc(var(--nm)*.8)}
+  .ticket.swing .ticketmain{gap:calc(var(--pad)*.7);padding-bottom:calc(var(--pad)*.8)}
+  .ticket.swing .swp{flex:1 1 0;min-height:0;position:relative;display:flex;flex-direction:column;background:var(--c);color:var(--on);
+    margin:0 calc(var(--pad)*.55) 0 calc(var(--pad)*1.5);padding:0 calc(var(--pad)*.55) var(--n);border-radius:0 0 var(--r) var(--r);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket.swing .swc{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:calc(var(--pad)*.35);background:#fff;color:var(--ink);
+    border-radius:0 0 var(--r) var(--r);padding:calc(var(--pad)*1.3) calc(var(--pad)*.8) calc(var(--pad)*.8)}
+  .ticket.swing .l-tag{background:var(--acc);color:#fff}
+  .ticket.swing .swname{flex:0 0 auto;font-family:var(--f-body);font-weight:700;font-size:calc(var(--nm)*.95);line-height:1.2;color:var(--ink);overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .sheet[data-size=small] .ticket.swing .swname,.sheet[data-size=xsmall] .ticket.swing .swname{-webkit-line-clamp:2}
+  .ticket.swing .swrow{flex:0 0 auto;margin:auto 0;display:flex;align-items:flex-end;gap:calc(var(--pad)*.5)}
+  .ticket.swing .swpz{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:calc(var(--pad)*.2)}
+  .ticket.swing .swpz .fit{justify-content:flex-start}
+  .ticket.swing .l-big{font-family:var(--f-body);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+  .ticket.swing .swwas{font-family:var(--f-body);font-style:italic;font-weight:600;color:#9A9DAB;font-size:max(calc(var(--desc)*1.3),6pt);line-height:1.25;display:flex;flex-wrap:wrap;column-gap:.7em}
+  .ticket.swing .swwas span{white-space:nowrap}
+  .ticket.swing .swunit{font-family:var(--f-body);font-weight:600;color:#6b6f86;font-size:max(calc(var(--desc)*.95),5.5pt);line-height:1.2}
+  .ticket.swing .swdot{flex:0 0 auto;width:calc(var(--nm)*4.6);height:calc(var(--nm)*4.6);border-radius:50%;background:var(--acc);color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--f-body);font-weight:800;line-height:1;overflow:hidden;padding:0 .35em;box-sizing:border-box;
+    font-size:calc(var(--nm)*1.45);margin-bottom:calc(var(--pad)*.4);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket.swing .swdot small{font-size:.42em;font-weight:700;margin-bottom:.18em}
+  .ticket.swing .swdot b{font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+  .ticket.swing .swband{flex:0 0 auto;font-family:var(--f-body);font-weight:700;color:var(--on);font-size:calc(var(--nm)*2);line-height:1.1;white-space:nowrap;overflow:hidden;
+    padding:calc(var(--pad)*1.1) calc(var(--pad)*.3) calc(var(--pad)*.2)}
+  .ticket.swing .swband.tl{font-family:var(--f-feat);font-weight:400;font-size:calc(var(--nm)*2.1)}
+  /* logo-inspired frame: notch at the panel's bottom-left holding the red dot */
+  .ticket.swing .swn{position:absolute;left:0;bottom:0;width:var(--n);height:var(--n);background:#fff;border-top-right-radius:var(--r);display:flex;align-items:center;justify-content:center}
+  .ticket.swing .swn i{display:block;width:42%;height:42%;border-radius:50%;background:var(--acc);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket.swing .swk{position:absolute;display:block;width:var(--r);height:var(--r);background:radial-gradient(circle at 100% 0,var(--c) calc(var(--r) - .3px),#fff var(--r));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket.swing .swk.a{left:0;bottom:var(--n)}
+  .ticket.swing .swk.b{left:var(--n);bottom:0}
+  .ticket.swing .swfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--pad)*.6);margin:0 calc(var(--pad)*.55) 0 calc(var(--pad)*1.5);padding:calc(var(--pad)*.6) 0 calc(var(--pad)*.4);min-width:0}
+  .ticket.swing .swfoot .l-bc{width:clamp(20mm,42%,40mm)}
+  .ticket.swing .swfoot .l-bc svg{max-height:calc(var(--logo)*1.45)}
+  .ticket.swing .swfoot .swmark{height:calc(var(--logo)*1.3);width:auto;flex:0 0 auto;margin-left:auto}
+  .ticket.swing .swfoot .l-bc{order:0;flex:0 1 auto}
+  .sheet[data-size=xsmall] .ticket.swing .swfoot .l-bc{width:62%}
+  .sheet[data-size=xsmall] .ticket.swing .swfoot .l-bc svg{max-height:4.6mm}
+  .sheet[data-size=large] .ticket.swing{--nm:5.4mm;--desc:3.1mm;--logo:9mm}
 
   .empty{max-width:210mm;margin:0 auto;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:60px;text-align:center;color:var(--muted)}
 
@@ -429,6 +456,9 @@
   .th3 b{left:4px;right:4px;top:4px;height:17px;background:#fff;border-radius:3px}
   .th3 s{left:12px;right:12px;top:26px;height:16px;background:#fff;border-radius:3px}
   .th3 u{left:4px;right:4px;bottom:5px;height:9px;background:#F69D34;border-radius:2px}
+  .th5 b{left:8px;right:3px;top:0;height:46px;background:var(--blue);border-radius:0 0 4px 4px}
+  .th5 s{left:11px;right:6px;top:0;height:30px;background:#fff;border-radius:0 0 3px 3px}
+  .th5 u{right:10px;top:16px;width:11px;height:11px;border-radius:50%;background:var(--red)}
   .th4{height:24px!important;margin-top:20px;border-left:6px solid var(--blue)}
   .th4 b{left:5px;top:5px;width:22px;height:4px;background:var(--navy);border-radius:2px}
   .th4 s{right:5px;top:5px;width:14px;height:13px;background:var(--blue);border-radius:2px}
@@ -586,6 +616,7 @@
         <button data-d="classic"><i class="th th1"><b></b><s></s><u></u></i><span class="tn">Promo 1</span><span class="ts">Clean outline</span></button>
         <button data-d="promo" class="on"><i class="th th2"><b></b><s></s><u></u></i><span class="tn">Promo 2</span><span class="ts">Colour panel</span></button>
         <button data-d="poster"><i class="th th3"><b></b><s></s><u></u></i><span class="tn">Promo 3</span><span class="ts">Campaign card</span></button>
+        <button data-d="swing"><i class="th th5"><b></b><s></s><u></u></i><span class="tn">Promo 4</span><span class="ts">Swing tag</span></button>
         <button data-d="strip"><i class="th th4"><b></b><s></s><u></u></i><span class="tn">Shelf 1</span><span class="ts">44 strips per page</span></button>
       </div>
 
@@ -959,133 +990,127 @@ function calc(p){
   const unit=isMulti?unitPrice(mf/mq,p.size):unitPrice(hero,p.size);
   return{rrp,reg,promo,hero,heroLabel,refs,base,save,pct,mq,mf,isMulti,subline,unit};
 }
-function mbigHTML(m){return `<span class="or">OR</span><span class="mrow"><span class="mstack"><span class="q">${m.mq}</span><span class="for">FOR</span></span><span class="p"><span class="cur">$</span>${money(m.mf)}</span></span>`;}
 function foldStrip(){return state.opt.fold?`<div class="foldstrip"><span class="fh">▲ FOLD HERE &amp; HOOK ON SHELF ▲</span></div>`:'';}
-function footHTML(p,m){
-  const u=state.opt.unit&&m.unit?`<div class="unitline">${esc(m.unit)}</div>`:'';
-  const b=state.opt.barcode&&p.barcode?`<div class="bc"><svg data-bc="${esc(p.barcode)}"></svg></div>`:'';
-  return `<div class="foot">${u}${b}<img class="full" src="${LOGO_FULL}"><img class="mark" src="${LOGO_MARK}"></div>`;
-}
-function saveCirc(m){return (state.opt.save&&m.save!=null)?`<div class="save-circ"><span class="s">SAVE</span><span class="a">$${money(m.save)}</span></div>`:'';}
 const F=()=>state.frac;
+/* ---- shared ticket parts: every design is built from these, so they all say the same thing ---- */
+function nameLines(p,m){ // "|" in a description splits it over lines
+  return (p.desc&&p.desc.indexOf('|')>-1)
+    ? p.desc.split('|').map(t=>t.trim()).filter(Boolean).concat(p.size?[String(p.size).trim()]:[])
+    : (m.subline?[m.subline]:[]);}
+function tagHTML(p){return p.flash?`<div class="l-tag" data-shrink="6">${esc(p.flash)}</div>`:'';}
+function nameHTML(p,m,withTag){const lines=nameLines(p,m);
+  return `<div class="l-name">${withTag?tagHTML(p):''}<div class="l-brand" data-shrink="8">${esc(p.brand)}</div>${lines.length?`<div class="l-desc" data-shrink="7">${lines.map(esc).join('<br>')}</div>`:''}</div>`;}
+function heroParts(m){
+  if(m.isMulti)return{lbl:`Buy ${m.mq} for`,big:priceInner(m.mf,false),sub:m.hero!=null?`<span>or $${m.hero.toFixed(2)} each</span>`:''};
+  if(m.hero!=null)return{lbl:m.heroLabel,big:priceInner(m.hero,false),
+    sub:m.refs.filter(r=>r.s).map(r=>`<span><span class="rl">${r.l}</span> <s>$${r.v.toFixed(2)}</s></span>`).join('')};
+  if(m.pct)return{lbl:'',big:`${m.pct}%<span class="pof">OFF</span>`,sub:''};
+  return null;}
+function heroHTML(m){const h=heroParts(m);
+  if(!h)return `<div class="l-hero" data-zone><div class="l-tagline">Live your best life</div></div>`;
+  return `<div class="l-hero" data-zone>${h.lbl?`<div class="l-lbl">${h.lbl}</div>`:''}<div class="fit"><span class="auto l-big" data-frac="${F()}">${h.big}</span></div>${h.sub?`<div class="l-refs">${h.sub}</div>`:''}</div>`;}
+function saveParts(m){if(!state.opt.save||m.save==null)return null;
+  return{amt:'$'+money(m.save),pct:(!m.isMulti&&m.pct)?`${m.pct}% OFF${m.rrp!=null?' RRP':''}`:''};}
+function saveHTML(m,sep){const s=saveParts(m);if(!s)return '';
+  return `<div class="l-save" data-shrink="6"><span class="sv">SAVE ${s.amt}</span>${s.pct?(sep||'')+`<span class="sv sv2">${s.pct}</span>`:''}</div>`;}
+function logoHTML(){return `<img class="l-logo full" src="${LOGO_FULL}" alt=""><img class="l-logo mark" src="${LOGO_MARK}" alt="">`;}
+function footHTML(p,m,logo){
+  const hasU=state.opt.unit&&m.unit;
+  const u=`<div class="l-unit">${hasU?esc(m.unit):''}</div>`;
+  const b=state.opt.barcode&&p.barcode?`<div class="l-bc"><svg data-bc="${esc(p.barcode)}"></svg></div>`:'';
+  if(!hasU&&!b&&!logo)return '';
+  return `<div class="l-foot">${u}${b}${logo?logoHTML():''}</div>`;}
 
-function tPromo(p,m){
-  const refsHTML=m.refs.length?`<div class="refs">${m.refs.map(r=>`<div><span class="rl">${r.l}</span> ${r.s?`<s>$${r.v.toFixed(2)}</s>`:`$${r.v.toFixed(2)}`}</div>`).join('')}</div>`:'';
-  return `<div class="ticket promo" style="${styleVars(p)}">
-  ${foldStrip()}
+/* PROMO 1 · Everyday */
+function tClassic(p,m){
+  return `<div class="ticket classic" style="${styleVars(p)}">${foldStrip()}
   <div class="ticketmain">
-  <div class="hdr">
-    ${p.flash?`<div class="flash">${esc(p.flash)}</div>`:''}
-    <div class="brand">${esc(p.brand)}</div>
-    ${m.subline?`<div class="desc">${esc(m.subline)}</div>`:''}
-    ${refsHTML}
-    ${m.hero!=null?`<div class="herowrap"><div class="herolbl">${m.heroLabel}</div><div class="pricewrap fit"><span class="auto bigprice" data-frac="${F()}" data-hcap=".28">${priceInner(m.hero,m.isMulti)}</span></div></div>`:''}
-  </div>
-  ${saveCirc(m)}
-  <div class="lowerwrap">
-    <div class="lower">${m.isMulti?`<div class="fit"><span class="auto mbig" data-frac=".8" data-hcap=".24">${mbigHTML(m)}</span></div>`:(m.pct?`<div class="fit"><span class="auto pct" data-frac=".86" data-hcap=".24">${m.pct}% OFF</span></div>`:`<div class="fit"><span class="auto tagline" data-frac=".7" data-hcap=".17">Live your best life</span></div>`)}</div>
-    ${footHTML(p,m)}
-  </div>
-  </div>
-</div>`;}
+    <div class="p1head">${logoHTML()}${tagHTML(p)}</div>
+    <div class="l-mid">${nameHTML(p,m,false)}${heroHTML(m)}</div>
+    ${saveHTML(m)}
+    ${footHTML(p,m,false)}
+  </div></div>`;}
 
+/* PROMO 2 · Colour block */
+function tPromo(p,m){
+  return `<div class="ticket promo" style="${styleVars(p)}">${foldStrip()}
+  <div class="ticketmain">
+    <div class="p2top l-mid">${nameHTML(p,m,true)}${heroHTML(m)}</div>
+    ${saveHTML(m)}
+    <div class="p2bot">${footHTML(p,m,true)}</div>
+  </div></div>`;}
+
+/* PROMO 3 · Campaign */
+function tPoster(p,m){
+  const warm=WARM.has(p.colour)?' warmcard':'';
+  return `<div class="ticket poster${warm}" style="${styleVars(p)}">${foldStrip()}
+  <div class="ticketmain">
+    <div class="pcard">
+      <div class="l-mid">${nameHTML(p,m,true)}${heroHTML(m)}</div>
+      ${saveHTML(m,'<span class="pdot">·</span>')}
+    </div>
+    ${footHTML(p,m,true)}
+  </div></div>`;}
+
+/* SHELF 1 · strip */
 function tStrip(p,m){
-  const refs=m.refs.length?`<div class="srefs">${m.refs.map(r=>`${r.l} ${r.s?`<s>$${r.v.toFixed(2)}</s>`:'$'+r.v.toFixed(2)}`).join(' &nbsp;')}</div>`:'';
-  const pctp=m.pct?`<div class="spct">${m.pct}% OFF</div>`:'';
-  let price='';
-  if(m.isMulti){price=`<span class="auto sbig" data-frac=".95" data-hcap=".46">${m.mq}<span class="sfor"> FOR </span>${priceInner(m.mf,false)}</span>`;}
-  else if(m.hero!=null){price=`<span class="auto sbig" data-frac=".95" data-hcap=".46">${priceInner(m.hero,false)}</span>`;}
+  const h=heroParts(m),s=saveParts(m),was=m.refs.find(r=>r.s),L=[];
+  if(m.isMulti&&m.hero!=null)L.push(`<div class="sinfo" data-shrink="5">or $${m.hero.toFixed(2)} each</div>`);
+  else if(was)L.push(`<div class="sinfo" data-shrink="5">${was.l} <s>$${was.v.toFixed(2)}</s></div>`);
+  if(s)L.push(`<div class="sinfo" data-shrink="5"><b>Save ${s.amt}</b>${(!m.isMulti&&m.pct)?` · ${m.pct}% off`:''}</div>`);
+  if(state.opt.unit&&m.unit)L.push(`<div class="sinfo u" data-shrink="5">${esc(m.unit)}</div>`);
+  if(state.opt.barcode&&p.barcode)L.push(`<div class="bc"><svg data-bc="${esc(p.barcode)}"></svg></div>`);
+  const desc=nameLines(p,m).join(' ');
   return `<div class="ticket strip" style="${styleVars(p)}">
     <div class="skeel"></div>
     <div class="smain">
-      <div class="shead"><img class="smark" src="${LOGO_MARK}"><div class="stext">
-        <div class="sbrand">${esc(p.brand)}</div>
-        ${m.subline?`<div class="sdesc">${esc(m.subline)}</div>`:''}
+      <div class="shead"><img class="smark" src="${LOGO_MARK}" alt=""><div class="stext">
+        <div class="sbrow"><div class="sbrand" data-shrink="6">${esc(p.brand)}</div>${p.flash?`<div class="stg" data-shrink="4">${esc(p.flash)}</div>`:''}</div>
+        ${desc?`<div class="sdesc" data-shrink="5">${esc(desc)}</div>`:''}
       </div></div>
-      <div class="sbot">
-        <div class="sleft">
-          ${refs}${pctp}
-          ${state.opt.barcode&&p.barcode?`<div class="bc"><svg data-bc="${esc(p.barcode)}"></svg></div>`:''}
-          ${state.opt.unit&&m.unit?`<div class="sunit">${esc(m.unit)}</div>`:''}
-        </div>
-        <div class="spricewrap fit">${(m.promo!=null&&m.hero===m.promo)?`<div class="sherolbl">Special</div>`:''}${price}</div>
-      </div>
+      <div class="sleft">${L.join('')}</div>
+      <div class="sprice" data-zone>${h?`${h.lbl?`<div class="slbl">${h.lbl}</div>`:''}<div class="fit"><span class="auto l-big" data-frac=".98">${h.big}</span></div>`:''}</div>
     </div>
   </div>`;}
 
-function tPoster(p,m){
-  // Name panel: flash pill, brand, description lines ("|" splits a description over lines), size.
-  const lines=(p.desc&&p.desc.indexOf('|')>-1)
-    ? p.desc.split('|').map(t=>t.trim()).filter(Boolean).concat(p.size?[String(p.size).trim()]:[])
-    : (m.subline?[m.subline]:[]);
-  const flash=p.flash?`<div class="pflash">${esc(p.flash)}</div>`:'';
-  // Hero: one clear heading, one big number, one supporting line.
-  let lbl='',big='',sub='',frac=.8,hcap=.21;
-  const was=m.refs.filter(r=>r.s).map(r=>`${r.l} <s>$${r.v.toFixed(2)}</s>`).join(' &nbsp;·&nbsp; ');
-  if(m.isMulti){
-    lbl=`Buy ${m.mq} for`;
-    big=priceInner(m.mf,false);
-    sub=m.hero!=null?`or $${m.hero.toFixed(2)} each`:'';
-    frac=.72;
-  }else if(m.hero!=null){
-    lbl=m.heroLabel;                 // "Special" or "Our Price"
-    big=priceInner(m.hero,false);
-    sub=was;
-  }else if(m.pct){
-    lbl='Save up to';                // % only, no prices: a range offer
-    big=`${m.pct}%<span class="pof"> OFF</span>`;
-    frac=.78;
-  }
-  const hero=big?`<div class="plbl">${lbl}</div><div class="fit"><span class="auto pbig" data-frac="${frac}" data-hcap="${hcap}">${big}</span></div>${sub?`<div class="psub">${sub}</div>`:''}`
-    :`<div class="fit"><span class="auto tagline" data-frac=".7" data-hcap=".14" style="color:var(--on)">Live your best life</span></div>`;
-  // SAVE bar: dollar saving first, then the % (only where both are real).
-  let save='';
-  if(state.opt.save&&m.save!=null){
-    const pctTxt=(!m.isMulti&&m.pct)?`<span class="pdot">·</span><span class="pctx">${m.pct}% OFF${m.rrp!=null?' RRP':''}</span>`:'';
-    save=`<div class="psave">SAVE $${money(m.save)}${pctTxt}</div>`;
-  }
-  const u=state.opt.unit&&m.unit?`<div class="unitline">${esc(m.unit)}</div>`:'';
-  const bc=state.opt.barcode&&p.barcode?`<div class="bc"><svg data-bc="${esc(p.barcode)}"></svg></div>`:'';
-  const warm=WARM.has(p.colour)?' warmcard':'';
-  return `<div class="ticket poster${warm}" style="${styleVars(p)}">
-  ${foldStrip()}
+/* PROMO 4 · Swing tag (designer's layout, brand guide p26) */
+function tSwing(p,m){
+  const name=[p.brand,...nameLines(p,m)].filter(Boolean).join(' ');
+  let big='',band='',tl=false;
+  if(m.hero!=null)big=priceInner(m.hero,false);
+  else if(m.isMulti)big=priceInner(m.mf,false);
+  else if(m.pct)big=`${m.pct}%<span class="pof">OFF</span>`;
+  if(m.isMulti)band=`Buy ${m.mq} for $${money(m.mf)}`;
+  else if(m.pct&&m.hero!=null)band=`${m.pct}% off${m.rrp!=null?' RRP':''}`;
+  else{band='Live your best life';tl=true;}
+  const was=[];
+  if(m.isMulti&&m.hero!=null)was.push('each');
+  m.refs.filter(r=>r.s).forEach(r=>was.push(`${r.l} $${r.v.toFixed(2)}`));
+  const s=saveParts(m);
+  const dot=s?`<div class="swdot" data-shrink="5"><small>Save</small><b>${s.amt}</b></div>`:'';
+  const unit=state.opt.unit&&m.unit?`<div class="swunit">${esc(m.unit)}</div>`:'';
+  const bc=state.opt.barcode&&p.barcode?`<div class="l-bc"><svg data-bc="${esc(p.barcode)}"></svg></div>`:'';
+  return `<div class="ticket swing" style="${styleVars(p)}">${foldStrip()}
   <div class="ticketmain">
-    <div class="pcard">
-      <div class="ppanel">${flash}<div class="pbrand">${esc(p.brand)}</div>${lines.map(l=>`<div class="pdesc">${esc(l)}</div>`).join('')}</div>
-      <div class="phero">${hero}</div>
-      ${save}
-    </div>
-    <div class="punder">${u}${bc}<img class="full" src="${LOGO_FULL}" alt=""><img class="mark" src="${LOGO_MARK}" alt=""></div>
-  </div>
-</div>`;}
-
-function tClassic(p,m){
-  const refsHTML=m.refs.map(r=>`<div class="refp"><span class="rlbl">${r.l}</span> <span class="rval">${r.s?`<s>$${r.v.toFixed(2)}</s>`:`$${r.v.toFixed(2)}`}</span></div>`).join('');
-  return `<div class="ticket classic" style="${styleVars(p)}">
-    ${foldStrip()}
-    <div class="ticketmain">
-    <svg class="clsvg" viewBox="0 0 200 280" preserveAspectRatio="none"><path d="M8 0 H151.3 A9.7 11 0 0 1 161 11.3 L161 21.8 C161.7 30.4 167.9 33.8 175.5 34.3 L188.3 34.3 C195.6 34.6 199 39 200 44.1 V272 Q200 280 192 280 H8 Q0 280 0 272 V8 Q0 0 8 0 Z"/><circle class="cdot" cx="179.2" cy="17.5" r="9.3"/></svg>
-    <div class="clhead"><img class="full" src="${LOGO_FULL}"><img class="mark" src="${LOGO_MARK}"></div>
-    <div class="body">
-      ${p.flash?`<div class="flash">${esc(p.flash)}</div>`:''}
-      <div class="brand">${esc(p.brand)}</div>
-      ${m.subline?`<div class="desc">${esc(m.subline)}</div>`:''}
-      <div class="pricezone${m.isMulti?' hasmulti':''}">
-        ${m.pct?`<div class="pctoff">${m.pct}% OFF</div>`:''}
-        ${refsHTML}
-        ${m.hero!=null?`<div class="herolbl">${m.heroLabel}</div><div class="fit"><span class="auto bigprice" data-frac="${F()}" data-hcap=".24">${priceInner(m.hero,m.isMulti)}</span></div>`:''}
-        ${m.isMulti?`<div class="mbandwrap fit"><span class="auto mbig" data-frac=".85" data-hcap=".3">${mbigHTML(m)}</span></div>`:''}
+    <div class="swp">
+      <div class="swc" data-zone>
+        ${tagHTML(p)}
+        <div class="swname" data-shrink="7">${esc(name)}</div>
+        <div class="swrow">
+          <div class="swpz">${big?`<div class="fit"><span class="auto l-big" data-frac=".98" data-hcap=".17">${big}</span></div>`:''}${was.length?`<div class="swwas">${was.map(w=>`<span>${w}</span>`).join('')}</div>`:''}${unit}</div>
+          ${dot}
+        </div>
       </div>
-      ${(state.opt.save&&m.save!=null)?`<div class="savebar">SAVE $${money(m.save)}</div>`:''}
-      ${state.opt.unit&&m.unit?`<div class="unitline">${esc(m.unit)}</div>`:''}
-      ${state.opt.barcode&&p.barcode?`<div class="bc"><svg data-bc="${esc(p.barcode)}"></svg></div>`:''}
+      <div class="swband${tl?' tl':''}" data-shrink="6">${band}</div>
+      <i class="swk a"></i><i class="swk b"></i><div class="swn"><i></i></div>
     </div>
-    </div>
-  </div>`;}
+    <div class="swfoot">${bc}<img class="swmark" src="${LOGO_MARK}" alt=""></div>
+  </div></div>`;}
 
 function ticketHTML(p){const m=calc(p);
   if(state.design==='classic')return tClassic(p,m);
   if(state.design==='poster')return tPoster(p,m);
+  if(state.design==='swing')return tSwing(p,m);
   if(state.design==='strip')return tStrip(p,m);
   return tPromo(p,m);}
 
@@ -1099,27 +1124,31 @@ function renderPreflight(n,pages){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const i=+b.dataset.go;
   const c=$('#cards');c.classList.remove('min');$('#minCards').textContent='Minimise';
   const card=c.children[i];if(card){card.scrollIntoView({behavior:'smooth',block:'center'});const inp=card.querySelector('input.i');if(inp)inp.focus({preventScroll:true});}});
+function shrinkToFit(el){ // text that must stay inside its box: step the font down until it does
+  const min=parseFloat(el.dataset.shrink)||6;el.style.fontSize='';
+  let size=parseFloat(getComputedStyle(el).fontSize),g=40;
+  const over=()=>el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+Math.max(1.5,size*.3); // glyphs may poke past the line box: not an overflow
+  while(g--&&size>min&&over()){size=Math.max(min,size*0.94);el.style.fontSize=size+'px';}
+}
+function fitHero(el){ // the big number fills its zone: as wide as data-frac allows, as tall as the zone has room for
+  const box=el.parentElement;if(!box||!box.clientWidth)return;
+  const zone=el.closest('[data-zone]')||el.closest('.ticket');
+  const frac=parseFloat(el.dataset.frac||'.8');
+  el.style.fontSize='100px';const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+  let size=100*box.clientWidth*frac/r.width;
+  const tk=el.closest('.ticket'),hcap=parseFloat(el.dataset.hcap||'0');
+  if(hcap&&tk)size=Math.min(size,100*tk.clientHeight*hcap/r.height); // designer proportion: price height as a share of the ticket
+  el.style.fontSize=size+'px';
+  const zs=getComputedStyle(zone),inner=zone.clientHeight-parseFloat(zs.paddingTop)-parseFloat(zs.paddingBottom);
+  const span=()=>{let t=1e9,b=-1e9;for(const c of zone.children){const q=c.getBoundingClientRect();if(!q.height)continue;t=Math.min(t,q.top);b=Math.max(b,q.bottom);}return b>t?b-t:0;};
+  const over=()=>Math.max(span()-inner,el.getBoundingClientRect().width-box.clientWidth); // stacked boxes vs room in the zone
+  let o=over();
+  if(o>0.5){const h=el.getBoundingClientRect().height;size*=Math.max(.12,(h-o)/h);el.style.fontSize=size+'px';}
+  let g=30;while(g--&&size>4&&over()>0.5){size*=0.95;el.style.fontSize=size+'px';}
+}
 function fitAllSync(){
-  document.querySelectorAll('.fit>.auto').forEach(el=>{
-    const box=el.parentElement;const availW=box.clientWidth;if(!availW)return;
-    const frac=parseFloat(el.dataset.frac||'.8');
-    const ticket=el.closest('.ticket');const th=ticket?ticket.clientHeight:0;
-    const hcap=parseFloat(el.dataset.hcap||'.4');
-    el.style.fontSize='150px';
-    const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
-    let size=150*availW*frac/r.width;
-    if(th)size=Math.min(size,150*th*hcap/r.height);
-    size=Math.max(5,size);el.style.fontSize=size+'px';
-    let guard=14;
-    while(guard--){
-      const rr=el.getBoundingClientRect(),bb=box.getBoundingClientRect();
-      const tb=ticket?ticket.getBoundingClientRect():null;
-      const wideOK=rr.width<=bb.width+0.5;
-      const tallOK=!tb||rr.bottom<=tb.bottom+0.5;
-      if(wideOK&&tallOK)break;
-      size*=0.9;el.style.fontSize=size+'px';
-    }
-  });
+  document.querySelectorAll('.ticket [data-shrink]').forEach(shrinkToFit);
+  document.querySelectorAll('.fit>.auto').forEach(fitHero);
 }
 function fitAll(){requestAnimationFrame(fitAllSync);}
 
@@ -1151,7 +1180,7 @@ function renderSheets(){clearTimeout(renderTimer);
     catch(e){try{JsBarcode(svg,code,{format:'CODE128',displayValue:true,fontSize:12,height:30,margin:0,background:'transparent'});}catch(_){}}});
   fitAll();
   renderPreflight(expanded.length,pages);
-  $('#pageInfo').textContent=`${expanded.length} tickets · ${pages} page${pages>1?'s':''} · ${per}/A4 · ${({classic:'Promo 1',poster:'Promo 3',strip:'Shelf 1'})[state.design]||'Promo 2'}`;
+  $('#pageInfo').textContent=`${expanded.length} tickets · ${pages} page${pages>1?'s':''} · ${per}/A4 · ${({classic:'Promo 1',poster:'Promo 3',swing:'Promo 4',strip:'Shelf 1'})[state.design]||'Promo 2'}`;
 }
 
 /* ---------- wiring ---------- */
@@ -1240,7 +1269,7 @@ const APP_VERSION='1.45',BATCH_VERSION=2,LABL_SITE='https://medicines-r-us.githu
 function batchData(){return {v:BATCH_VERSION,app:APP_VERSION,design:state.design,size:state.size,frac:state.frac,opt:state.opt,products:state.products};}
 function applyState(d){
   if(d.v&&d.v>BATCH_VERSION)note('Newer batch','This batch was made in a newer version of LABL ('+(d.app||'?')+'). Some settings may not load.');
-  if(d.design&&!['classic','promo','poster','strip'].includes(d.design))d.design='promo';
+  if(d.design&&!['classic','promo','poster','swing','strip'].includes(d.design))d.design='promo';
   if(d.size&&!PER[d.size])d.size='medium';
   if(d.design){state.design=d.design;$('#designSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.d===d.design));$('#sizeSeg').classList.toggle('dis',d.design==='strip');}
   if(d.size){state.size=d.size;$('#sizeSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.size===d.size));}
@@ -1341,7 +1370,7 @@ $('#rrpClear').addEventListener('click',async()=>{const ok=await dialog('Forget 
 rrpStatus();
 
 /* ---------- LABL Live: panel layout (tabs, compact label rows, footer) ---------- */
-const DESIGN_NAMES={classic:'Promo 1',promo:'Promo 2',poster:'Promo 3',strip:'Shelf 1'};
+const DESIGN_NAMES={classic:'Promo 1',promo:'Promo 2',poster:'Promo 3',swing:'Promo 4',strip:'Shelf 1'};
 const PER_LABEL={xlarge:1,large:2,medium:4,small:9,xsmall:16};
 const SAVE_KEY='labl.live.batch';
 $('#pmark').src=LOGO_MARK;
@@ -1546,7 +1575,7 @@ renderCards=(orig=>function(){orig();$('#startBox').hidden=state.products.length
     </ul>
     <h3>2 · Design</h3>
     <ul>
-      <li><b>Promo 1</b> clean outline · <b>Promo 2</b> colour panel · <b>Promo 3</b> campaign card with SAVE bar · <b>Shelf 1</b> 44 strips per page.</li>
+      <li><b>Promo 1</b> clean outline · <b>Promo 2</b> colour panel · <b>Promo 3</b> campaign card with SAVE bar · <b>Promo 4</b> swing tag from the brand guide · <b>Shelf 1</b> 44 strips per page.</li>
       <li><b>Theme</b>: Gondola End, Black Friday, Christmas, Clearance, New Stock… recolours every label (or just the ticked ones) and adds the matching tag.</li>
       <li>Labels per page: 1, 2, 4, 9 or 16. % OFF and SAVE are worked out from the prices, so a wrong % can’t print.</li>
     </ul>
