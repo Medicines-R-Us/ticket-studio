@@ -10,13 +10,13 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Nunito:wght@300;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Oooh+Baby&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Nunito:wght@300;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Oooh+Baby&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --blue:#3D79C1; --red:#DB4635; --navy:#1F2154; --tint:#E7EDF9;
     --ink:#231F20; --muted:#6b6f86; --line:#d7ddec; --paper:#eef1f7;
     --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --f-head:'Poppins',var(--ui); --f-sub:'Nunito',var(--ui); --f-body:'Open Sans',var(--ui); --f-feat:'Oooh Baby',cursive;
+    --f-head:'Poppins',var(--ui); --f-sub:'Nunito',var(--ui); --f-body:'Open Sans',var(--ui); --f-feat:'Oooh Baby',cursive;--f-cond:'Barlow Condensed','Arial Narrow',sans-serif;
     --frac:.74;
   }
   *{box-sizing:border-box}
@@ -291,6 +291,76 @@
   .sheet[data-size=xsmall] .ticket.swing .swfoot .l-bc{width:62%}
   .sheet[data-size=xsmall] .ticket.swing .swfoot .l-bc svg{max-height:4.6mm}
   .sheet[data-size=large] .ticket.swing{--nm:5.4mm;--desc:3.1mm;--logo:9mm}
+  /* --- OFFICIAL label (designer's 16-up template): colour panel with price + RRP, SAVE circle over the panel edge, white "MORE THAN NN% OFF" --- */
+  .ticket.official{container-type:size;--u:min(1cqw,.72cqh);--D:calc(var(--u)*35);--g:calc(var(--u)*6.5);font-family:var(--f-cond);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal;
+    border-color:#e3e7f0;border-radius:calc(var(--u)*1.2)}
+  .ticket.official .ticketmain{gap:0}
+  .ticket.official .ofp{flex:1.22 1 0;min-height:0;position:relative;display:flex;flex-direction:column;gap:calc(var(--u)*1.6);
+    background:var(--c);color:var(--on);padding:calc(var(--g)*.85) var(--g) calc(var(--g)*.55);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket.official .ofh{flex:0 0 auto;font-weight:700;font-size:calc(var(--u)*10.5);line-height:1;text-transform:uppercase;letter-spacing:.005em;white-space:nowrap;overflow:hidden}
+  .ticket.official .ofn{flex:0 0 auto;font-weight:500;font-size:calc(var(--u)*7.4);line-height:1.08;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ticket.official.hashead .ofn{font-size:calc(var(--u)*5.6)}
+  .ticket.official .ofrow{flex:1 1 0;min-height:0;display:flex;align-items:stretch;gap:calc(var(--u)*2.5)}
+  .ticket.official .ofpz{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
+  .ticket.official .ofpz .fit{justify-content:flex-start}
+  .ticket.official .ofpre{font-weight:700;font-size:calc(var(--u)*6.4);line-height:1;text-transform:uppercase;margin-bottom:calc(var(--u)*.8)}
+  .ticket.official .l-big{font-family:var(--f-cond);font-weight:700;letter-spacing:-.01em;color:var(--on);padding-top:0;line-height:.86}
+  .ticket.official .l-big .cur{font-size:.42em;margin-right:.02em;position:relative;top:.06em}
+  .ticket.official .l-big .cents{font-size:.42em;margin-left:.03em;position:relative;top:.06em}
+  .ticket.official .ofunit{font-size:max(calc(var(--u)*4.4),5pt);font-weight:600;margin-top:calc(var(--u)*1.2);line-height:1.1}
+  .ticket.official .ofr{flex:0 0 auto;width:var(--D);display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1}
+  .ticket.official.hassave .ofr{padding-bottom:calc(var(--D)*.64)}
+  .ticket.official .ofr span{font-weight:500;font-size:calc(var(--u)*7.4)}
+  .ticket.official .ofr s{font-weight:700;font-size:calc(var(--u)*8.6);text-decoration-thickness:.09em;white-space:nowrap}
+  .ticket.official .ofr em{font-style:normal;font-weight:600;font-size:calc(var(--u)*5.6);margin-top:calc(var(--u)*1.2)}
+  /* SAVE circle: sits over the panel edge, with a ring of the panel colour under it */
+  .ticket.official .ofsave{position:absolute;right:calc(var(--g)*.7);bottom:calc(var(--D)*-.37);width:var(--D);height:var(--D);border-radius:50%;
+    background:var(--acc);color:#fff;box-shadow:0 calc(var(--D)*.018) 0 calc(var(--D)*.052) var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    line-height:.9;z-index:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket.official .ofsave small{font-weight:700;font-size:calc(var(--D)*.22);letter-spacing:.01em}
+  .ticket.official .ofsave b{font-weight:700;font-size:calc(var(--D)*.56);letter-spacing:-.01em;white-space:nowrap}
+  .ticket.official .ofsave b.lng{font-size:calc(var(--D)*.4)}
+  .ticket.official .ofsave sup{font-size:.48em;vertical-align:top;position:relative;top:.12em;margin-right:.02em}
+  .ticket.official .ofsave sup.c{margin:0 0 0 .02em}
+  /* white part */
+  .ticket.official .ofb{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:calc(var(--g)*.35) var(--g) calc(var(--g)*.45);background:#fff;color:#000}
+  .ticket.official .ofmt{flex:0 0 auto;min-height:calc(var(--D)*.37 + var(--D)*.075);padding-right:calc(var(--D) + var(--g)*.5);display:flex;align-items:flex-end;
+    font-weight:700;font-size:calc(var(--u)*8.4);line-height:1;text-transform:uppercase;white-space:nowrap}
+  .ticket.official .ofz{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .ticket.official .ofz .fit{justify-content:flex-start}
+  .ticket.official .ofpct{font-family:var(--f-cond);font-weight:800;color:#000;line-height:.86;letter-spacing:-.005em;white-space:nowrap}
+  .ticket.official .ofpct sup{font-size:.5em;font-weight:500;vertical-align:top;position:relative;top:.04em;margin:0 .14em 0 .03em}
+  .ticket.official .ofz .tl{font-family:var(--f-feat);font-size:calc(var(--u)*11);color:var(--deep);line-height:1.1;white-space:nowrap}
+  .ticket.official .offoot{flex:0 0 auto;display:flex;align-items:flex-end;gap:calc(var(--u)*2);min-width:0}
+  .ticket.official .offoot .ofv{flex:1 1 auto;min-width:0;font-family:var(--f-body);font-size:max(calc(var(--u)*3.6),5pt);line-height:1.15;color:#231F20}
+  .ticket.official .offoot .l-bc{flex:0 1 auto;width:calc(var(--u)*42);min-width:14mm}
+  .ticket.official .offoot .l-bc svg{max-height:calc(var(--u)*11)}
+  .ticket.official .offoot .ofmark{flex:0 0 auto;height:calc(var(--u)*11);width:auto;margin-left:auto}
+  /* no saving: the panel takes most of the label */
+  .ticket.official.nosave .ofp{flex:2.4 1 0}
+
+  /* --- OFFICIAL, one price (no saving): same panel/bottom split as the promo labels --- */
+  .ticket.official.single .ofp{overflow:hidden;gap:calc(var(--u)*1.1)}
+  .ticket.official.single .ofp>*:not(.ofwm){position:relative;z-index:1}
+  .ticket.official.single .ofwm{position:absolute;z-index:0;right:calc(var(--u)*-14);bottom:calc(var(--u)*-14);width:calc(var(--u)*58);aspect-ratio:1;transform:rotate(-8deg);
+    background:var(--on);opacity:.13;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M38 8h24a6 6 0 0 1 6 6v24h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H68v24a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6V62H8a6 6 0 0 1-6-6V44a6 6 0 0 1 6-6h24V14a6 6 0 0 1 6-6z' fill='none' stroke='%23000' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M38 8h24a6 6 0 0 1 6 6v24h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H68v24a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6V62H8a6 6 0 0 1-6-6V44a6 6 0 0 1 6-6h24V14a6 6 0 0 1 6-6z' fill='none' stroke='%23000' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket.official.single .ofeye{flex:0 0 auto;display:flex;align-items:center;gap:.55em;font-family:var(--f-body);font-weight:700;font-size:max(calc(var(--u)*3.3),5pt);
+    letter-spacing:.16em;text-transform:uppercase;line-height:1;opacity:.9}
+  .ticket.official.single .ofeye::before{content:"";width:1.9em;height:.2em;border-radius:1em;background:currentColor}
+  .ticket.official.single .ofbr{flex:0 0 auto;font-weight:700;font-size:calc(var(--u)*9.4);line-height:.95;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden}
+  .ticket.official.single.hashead .ofbr{font-size:calc(var(--u)*6.6)}
+  .ticket.official.single .ofds{flex:0 0 auto;font-weight:500;font-size:calc(var(--u)*5.8);line-height:1.08;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.94}
+  .ticket.official.single.hashead .ofds{font-size:calc(var(--u)*5);-webkit-line-clamp:1}
+  .ticket.official.single .ofunit.pill{flex:0 0 auto;align-self:flex-start;margin-top:0;padding:.3em .8em .28em;border-radius:99px;
+    background:color-mix(in srgb,var(--on) 15%,transparent);font-family:var(--f-body);font-weight:700;letter-spacing:.01em}
+  .ticket.official.single .ofz{justify-content:center}
+  .ticket.official.single .ofmsg{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.3);min-width:0;
+    padding-left:calc(var(--u)*3.2);border-left:calc(var(--u)*1.2) solid var(--c);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket.official.single .ofmsg b{font-family:var(--f-cond);font-weight:700;font-size:calc(var(--u)*10.5);line-height:.95;color:var(--deep);white-space:nowrap;overflow:hidden;text-transform:uppercase;letter-spacing:.005em}
+  .ticket.official.single .ofmsg span{font-family:var(--f-body);font-weight:600;font-size:max(calc(var(--u)*4.2),5pt);line-height:1.2;color:#4a4f66;white-space:nowrap;overflow:hidden}
 
   .empty{max-width:210mm;margin:0 auto;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:60px;text-align:center;color:var(--muted)}
 
@@ -459,6 +529,11 @@
   .th5 b{left:8px;right:3px;top:0;height:46px;background:var(--blue);border-radius:0 0 4px 4px}
   .th5 s{left:11px;right:6px;top:0;height:30px;background:#fff;border-radius:0 0 3px 3px}
   .th5 u{right:10px;top:16px;width:11px;height:11px;border-radius:50%;background:var(--red)}
+  .th6 b{left:0;right:0;top:0;height:30px;background:var(--blue)}
+  .th6 s{left:4px;bottom:6px;width:30px;height:9px;background:#111;border-radius:1px}
+  .th6 u{right:5px;top:21px;width:15px;height:15px;border-radius:50%;background:var(--red);box-shadow:0 1px 0 0 var(--blue)}
+  .ofld{display:flex;flex-direction:column;gap:5px;margin:4px 0 6px;font:600 12.5px var(--ui);color:var(--ink)}
+  .ofld small{font-weight:400;color:var(--muted)}
   .th4{height:24px!important;margin-top:20px;border-left:6px solid var(--blue)}
   .th4 b{left:5px;top:5px;width:22px;height:4px;background:var(--navy);border-radius:2px}
   .th4 s{right:5px;top:5px;width:14px;height:13px;background:var(--blue);border-radius:2px}
@@ -513,6 +588,34 @@
   .tog.slim{border:1px solid var(--line);border-radius:10px;margin-top:10px;font-size:12.5px;padding:10px 12px}
   .tog.slim small{color:var(--muted);font-size:11px}
   .card .colrow{margin:6px 0 9px}
+  /* ==DISCOUNT== */
+  .disc{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 10px;margin:6px 0 12px;background:#FBFCFE}
+  .disc .sechd{margin-top:0}
+  .disc .drow{display:flex;gap:6px}
+  .disc .drow input{flex:1 1 auto;min-width:0;font-size:14px;font-weight:600}
+  .disc .drow .btn{white-space:nowrap;flex:0 0 auto}
+  .disc .dsays{font-size:12px;color:var(--muted);margin:6px 0 2px;line-height:1.35}
+  .disc .dsays.err{color:#A8321F}
+  .disc .dsays.done{color:#1D7A4C;font-weight:600}
+  .disc .dopts{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin:8px 0 4px;font-size:12px;color:var(--ink)}
+  .disc .dopts label{display:flex;flex-direction:column;gap:3px;font-weight:600}
+  .disc .dopts select{font-size:12.5px;padding:5px 6px}
+  .disc .dopts .dmin{flex-direction:row;align-items:center;gap:5px;grid-column:1/-1;font-weight:500}
+  .disc .dopts .dmin input.i{width:46px;padding:3px 5px;text-align:center}
+  .disc .dopts .doff{grid-column:1/-1}
+  .disc .dprev{max-height:260px;overflow:auto;margin-top:6px;border-radius:8px}
+  .disc .dprev:empty{display:none}
+  .disc table{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+  .disc th{position:sticky;top:0;background:#EEF2F9;text-align:left;font-weight:700;padding:4px 5px;color:var(--muted)}
+  .disc td{padding:4px 5px;border-top:1px solid #EDF0F6;white-space:nowrap}
+  .disc td.dn{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+  .disc td.dnote{white-space:normal;color:var(--muted);font-size:10.5px;min-width:70px}
+  .disc tr.warn td{background:#FFF7E6}
+  .disc tr.bad td{background:#FDECEA}.disc tr.bad td.dnote{color:#A8321F;font-weight:700}
+  .disc tr.skip td{color:#9AA0B4}
+  .disc .dfoot{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+  .disc .dfoot span{flex:1 1 auto}
+  /* ==/DISCOUNT== */
   .start{background:#F3F6FC;border:1px solid #DCE3F0;border-radius:14px;padding:14px}
   .start[hidden]{display:none}
   .start .sechd{margin-top:0}
@@ -585,7 +688,7 @@
         </div>
         <div class="importmsg" id="importMsg"></div>
         <p class="hint"><b>Z Office report?</b> Export it as CSV (or copy the rows from Excel) and load it as is. LABL finds the header row, reads <code>Description</code>, <code>Sell Price</code>, <code>RRP</code> and <code>APN</code>, and splits each description into brand, description and pack size. Stock and department columns are ignored.</p>
-        <p class="hint">Your own file can use: <code>brand</code> <code>desc</code> <code>size</code> <code>copies</code> <code>rrp</code> <code>price</code> <code>promo</code> <code>pct</code> <code>qty</code> <code>for</code> <code>colour</code> <code>flash</code> <code>barcode</code>. Importing replaces the current labels.</p>
+        <p class="hint">Your own file can use: <code>brand</code> <code>desc</code> <code>size</code> <code>copies</code> <code>rrp</code> <code>price</code> <code>promo</code> <code>pct</code> <code>qty</code> <code>for</code> <code>colour</code> <code>flash</code> <code>barcode</code> <code>cost</code> (ex GST, for margins) <code>gst</code> (y/n). Importing replaces the current labels.</p>
       </div>
 
       <div class="labels">
@@ -604,6 +707,22 @@
             <button class="btn ghost danger" id="delSel">Delete</button>
           </div>
         </div>
+        <!-- ==DISCOUNT== -->
+        <div class="disc" id="discBox">
+          <div class="sechd">Discount <span class="spacer"></span><span class="thtarget" id="dTarget">All labels</span></div>
+          <div class="drow"><input class="i" id="dRule" autocomplete="off" spellcheck="false" placeholder="20%  ·  $5 off  ·  9.99  ·  3 for $10  ·  buy 2 get 1 free" aria-label="Discount"><button class="btn blue" id="dApply" disabled>Apply</button></div>
+          <div class="dsays" id="dSays" role="status">Type a discount and LABL works out every price, the saving and the margin.</div>
+          <div class="dopts">
+            <label>Take it off<select class="i" id="dBase"><option value="price">our price</option><option value="rrp">the RRP</option></select></label>
+            <label>Round to<select class="i" id="dRound"><option value="x9">ends in 9 ($14.79)</option><option value="99">.99 ($14.99)</option><option value="95">.95 ($14.95)</option><option value="4999">.49 or .99</option><option value="none">exact cents</option></select></label>
+            <label class="doff">Label as<select class="i" id="dMark"><option value="specialpromotion">Special promotion (red)</option><option value="monthlypromotion">Monthly promotion (dark blue)</option><option value="everydaylowprice">Everyday low price (yellow)</option><option value="">Keep each label’s colour</option></select></label>
+            <label class="dmin"><input type="checkbox" id="dProtect" checked> Keep at least <input class="i" id="dMinGp" value="20" inputmode="decimal" aria-label="Minimum margin percent">% margin <small style="color:var(--muted)">(needs cost from MIRA)</small></label>
+            <label class="doff">Offer dates<input class="i" id="dOffer" placeholder="Offer valid 08–25 December 2026"></label>
+          </div>
+          <div class="dprev" id="dPrev"></div>
+          <div class="dfoot"><span id="dSum"></span><button class="linkbtn" id="dUndo" hidden>Undo</button><button class="linkbtn" id="dClear">Remove discounts</button></div>
+        </div>
+        <!-- ==/DISCOUNT== -->
         <div class="cards" id="cards"></div>
         <div class="lempty" id="lEmpty">No labels yet. Import a file or use one of the options above.</div>
       </div>
@@ -617,8 +736,15 @@
         <button data-d="promo" class="on"><i class="th th2"><b></b><s></s><u></u></i><span class="tn">Promo 2</span><span class="ts">Colour panel</span></button>
         <button data-d="poster"><i class="th th3"><b></b><s></s><u></u></i><span class="tn">Promo 3</span><span class="ts">Campaign card</span></button>
         <button data-d="swing"><i class="th th5"><b></b><s></s><u></u></i><span class="tn">Promo 4</span><span class="ts">Swing tag</span></button>
+        <button data-d="official"><i class="th th6"><b></b><s></s><u></u></i><span class="tn">Official</span><span class="ts">Colour-coded label</span></button>
         <button data-d="strip"><i class="th th4"><b></b><s></s><u></u></i><span class="tn">Shelf 1</span><span class="ts">44 strips per page</span></button>
       </div>
+
+      <div class="sechd">Official colours <span class="spacer"></span></div>
+      <div class="themes official" id="officialGrid" role="group" aria-label="Official label colour"></div>
+      <p class="hint">Light blue regular · dark blue monthly promotion · yellow everyday low price · mint new arrivals · red special promotion.</p>
+      <label class="ofld"><span>Offer dates <small>(on monthly &amp; special promotion labels)</small></span><input class="i" id="optOffer" placeholder="Offer valid 08–25 December 2026"></label>
+      <label class="ofld"><span>Message on one-price labels <small>(blank = a line for each colour; use | for a second line)</small></span><input class="i" id="optMsg" placeholder="Ask our pharmacist | Expert advice with every visit"></label>
 
       <div class="sechd">Theme <span class="spacer"></span><span class="thtarget" id="themeTarget">All labels</span></div>
       <div class="themes" id="themeGrid" role="group" aria-label="Promotion theme"></div>
@@ -699,6 +825,11 @@ const COLOUR_NAMES={blue:'Original',navy:'Navy',red:'Red',darkred:'Dark red',min
 const COLOUR_ORDER=['blue','navy','red','darkred','mint','yellow','black','grey','softblue','softred','softindigo','palemint','paleyellow','palered'];
 /* Promotion themes: a named colour scheme (card colour, text on it, accent, deep text) + an optional flash tag */
 const THEMES={
+  regular:         {n:'Regular',            tag:'',                    c:'#3D79C1',on:'#fff',   acc:'#DB4635',deep:'#3D79C1'},
+  monthlypromotion:{n:'Monthly Promotion',  tag:'MONTHLY PROMOTION',   c:'#1F2154',on:'#fff',   acc:'#DB4635',deep:'#1F2154'},
+  everydaylowprice:{n:'Everyday Low Price', tag:'EVERYDAY LOW PRICE!', c:'#FDA840',on:'#000000',acc:'#DB4635',deep:'#B96C0E'},
+  newarrivals:     {n:'New Arrivals',       tag:'NEW ARRIVALS',        c:'#6DB8BA',on:'#000000',acc:'#DB4635',deep:'#1F7E82'},
+  specialpromotion:{n:'Special Promotion',  tag:'SPECIAL PROMOTION',   c:'#DB4635',on:'#fff',   acc:'#1F2154',deep:'#DB4635'},
   gondolaend:   {n:'Gondola End',   tag:'',               c:'#DB4635',on:'#fff',   acc:'#1F2154',deep:'#B4321F'},
   blackfriday:  {n:'Black Friday',  tag:'BLACK FRIDAY',   c:'#111111',on:'#fff',   acc:'#E0262F',deep:'#111111'},
   christmas:    {n:'Christmas',     tag:'CHRISTMAS',      c:'#B3121F',on:'#fff',   acc:'#1E7B3A',deep:'#B3121F'},
@@ -712,12 +843,13 @@ const THEMES={
   springseason: {n:'Spring Season', tag:'SPRING',         c:'#93C94A',on:'#1F3B0F',acc:'#C93A6E',deep:'#4E7F1C'},
   winterwarmers:{n:'Winter Warmers',tag:'WINTER WARMERS', c:'#7A1F2B',on:'#fff',   acc:'#D2562A',deep:'#7A1F2B'},
   summerfun:    {n:'Summer Fun',    tag:'SUMMER FUN',     c:'#13B5D8',on:'#06283D',acc:'#E63946',deep:'#00739A'}};
-const THEME_ORDER=Object.keys(THEMES);
-THEME_ORDER.forEach(k=>{const t=THEMES[k];COLOURS[k]={c:t.c,on:t.on,acc:t.acc,deep:t.deep};COLOUR_NAMES[k]=t.n;});
-const WARM=new Set(['yellow','paleyellow','clearance','summerpromo']);
+const OFFICIAL_KEYS=['regular','monthlypromotion','everydaylowprice','newarrivals','specialpromotion'];
+const THEME_ORDER=Object.keys(THEMES).filter(k=>!OFFICIAL_KEYS.includes(k));
+Object.keys(THEMES).forEach(k=>{const t=THEMES[k];COLOURS[k]={c:t.c,on:t.on,acc:t.acc,deep:t.deep};COLOUR_NAMES[k]=t.n;});
+const WARM=new Set(['yellow','paleyellow','clearance','summerpromo','everydaylowprice']);
 function colourOptions(sel){
   const o=k=>`<option value="${k}"${k===sel?' selected':''}>${COLOUR_NAMES[k]}</option>`;
-  return `<optgroup label="Promotion themes">${['blue',...THEME_ORDER].map(o).join('')}</optgroup><optgroup label="Plain colours">${COLOUR_ORDER.filter(k=>k!=='blue').map(o).join('')}</optgroup>`;
+  return `<optgroup label="Official labels">${OFFICIAL_KEYS.map(o).join('')}</optgroup><optgroup label="Promotion themes">${['blue',...THEME_ORDER].map(o).join('')}</optgroup><optgroup label="Plain colours">${COLOUR_ORDER.filter(k=>k!=='blue').map(o).join('')}</optgroup>`;
 }
 function styleVars(p){const C=COLOURS[p.colour]||COLOURS.blue;return `--c:${C.c};--on:${C.on};--acc:${C.acc};--deep:${C.deep}`;}
 
@@ -755,7 +887,7 @@ function unitPrice(price,size){
 /* ---------- import ---------- */
 /* ---------- description splitter (Z Office reports have one Description column) ----------
    "PANADOL RAPID CAPLETS 20" -> brand "Panadol", desc "Rapid", size "20 caplets" */
-const MULTI_BRANDS=["nature's way","natures way","nature's own","natures own","nature's bounty","natures bounty","pharmacy action","pharmacy choice","pharmacy care","life space","herbs of gold","healthy care","thursday plantation","la roche-posay","la roche posay","dr lewinn's","dr. lewinn's","dr lewinns","dr scholl's","dr scholls","johnson's baby","clean & clear","dermal therapy","banana boat","cancer council","le tan","invisible zinc","moo goo","lucas papaw","lucas' papaw","mount franklin","ego qv","inner health","bio island","nutra life","vital proteins","ethical nutrients","optimum nutrition","oral b","oral-b","elastoplast sport","panadol osteo","panadol rapid","nurofen zavance","blackmores super","blackmores bio","swisse ultiboost","swisse ultivite","nivea men","olay regenerist","garnier micellar","neutrogena hydro","a'kin","bio-oil","st john's","little bodies","palmer's cocoa","palmers cocoa","burt's bees","burts bees","the ordinary","no frills","black chicken","go healthy","red seal","dr. scholl's"];
+const MULTI_BRANDS=["nature's way","natures way","nature's own","natures own","nature's bounty","natures bounty","pharmacy action","pharmacy choice","pharmacy care","life space","herbs of gold","little swisse","ltl swisse","healthy care","thursday plantation","la roche-posay","la roche posay","dr lewinn's","dr. lewinn's","dr lewinns","dr scholl's","dr scholls","johnson's baby","clean & clear","dermal therapy","banana boat","cancer council","le tan","invisible zinc","moo goo","lucas papaw","lucas' papaw","mount franklin","ego qv","inner health","bio island","nutra life","vital proteins","ethical nutrients","optimum nutrition","oral b","oral-b","elastoplast sport","panadol osteo","panadol rapid","nurofen zavance","blackmores super","blackmores bio","swisse ultiboost","swisse ultivite","nivea men","olay regenerist","garnier micellar","neutrogena hydro","a'kin","bio-oil","st john's","little bodies","palmer's cocoa","palmers cocoa","burt's bees","burts bees","the ordinary","no frills","black chicken","go healthy","red seal","dr. scholl's"];
 const KEEP_UPPER=/^(qv|spf\d*|uv|uva|uvb|pm|am|xl|xxl|xs|dha|epa|b\d+|d\d+|c|e|k\d?|q10|coq10|hrt|ibs|bp|aha|bha|pH|led|usb|nz|au|abc|aaa|aa|osa|ii|iii|iv|vi|zn|mg|tm)$/i;
 function tidyCase(s){
   const letters=s.replace(/[^A-Za-z]/g,'');if(!letters)return s;
@@ -819,7 +951,7 @@ function parseData(text){
     qty:['qty','multiqty','multibuyqty','dealqty'],for:['for','multiprice','forprice','multibuyprice','dealprice'],
     copies:['copies','copy','prints','labels','tickets'],colour:['colour','color','theme'],
     flash:['flash','tag','callout','banner','members','memberprice'],
-    barcode:['barcode','apn','ean','plu','itemcode','code','apncode','defaultapn','gtin','barcodes','eancode','upc','sku']};
+    barcode:['barcode','apn','ean','plu','itemcode','code','apncode','defaultapn','gtin','barcodes','eancode','upc','sku'],cost:['cost','costex','costprice','avgcost','averagecost','costexgst','unitcost','lastcost'],gst:['gst','taxable','gstapplies']};
   const known=new Set(Object.values(alias).flat());
   const pickDelim=l=>['\t',',',';','|'].map(d=>[d,l.split(d).length]).sort((a,b)=>b[1]-a[1])[0][0];
   // find the header row: Z Office reports start with title / store / date lines
@@ -844,7 +976,7 @@ function parseData(text){
   }
   const dl=isHeader?lines.slice(hi+1):lines;
   const used=new Set(Object.values(map));
-  const label={brand:'brand',desc:'description',size:'size',rrp:'RRP',price:'price',promo:'promo',pct:'% off',qty:'multibuy qty',for:'multibuy price',copies:'copies',colour:'theme/colour',flash:'flash tag',barcode:'barcode'};
+  const label={brand:'brand',desc:'description',size:'size',rrp:'RRP',price:'price',promo:'promo',pct:'% off',qty:'multibuy qty',for:'multibuy price',copies:'copies',colour:'theme/colour',flash:'flash tag',barcode:'barcode',cost:'cost',gst:'GST'};
   const report={header:isHeader,splitMode,skippedTop:isHeader?hi:0,
     mapped:Object.keys(map).map(k=>label[k]+'←'+(isHeader?rawHeader[map[k]]:'col '+(map[k]+1))),
     ignored:isHeader?rawHeader.filter((h,i)=>!used.has(i)&&h):[],short:[],badColour:[],junk:0,noSize:0,noPrice:0};
@@ -856,7 +988,7 @@ function parseData(text){
     const first=(splitMode?g('desc'):g('brand')).trim();
     if(!first||JUNK.test(first)||(splitMode&&c.filter(Boolean).length<2&&!g('price'))){report.junk++;return;}
     if(isHeader&&c.length<header.length)report.short.push(hi+ri+2);
-    const col=(g('colour')||'').toLowerCase().replace(/[^a-z]/g,'');
+    let col=(g('colour')||'').toLowerCase().replace(/[^a-z]/g,'');if(col==='original')col='blue';
     let brand=g('brand'),desc=g('desc'),size=g('size');
     if(splitMode){const sp=splitName(desc);brand=sp.brand;desc=sp.desc;if(!size)size=sp.size;if(!size)report.noSize++;}
     else if(brand&&desc){
@@ -865,7 +997,7 @@ function parseData(text){
         if(full.toLowerCase().startsWith(brand.toLowerCase()))full=full.slice(brand.length).trim();desc=full;}}
     }
     const p={brand,desc,size,copies:clean(g('copies'))||'1',rrp:clean(g('rrp')),price:clean(g('price')),promo:clean(g('promo')),
-      pct:clean(g('pct')),qty:clean(g('qty')),for:clean(g('for')),colour:COLOURS[col]?col:(col&&report.badColour.push(hi+ri+2),'blue'),flash:g('flash'),barcode:g('barcode').replace(/\.0$/,'').replace(/[^0-9]/g,'')};
+      pct:clean(g('pct')),qty:clean(g('qty')),for:clean(g('for')),colour:COLOURS[col]?col:(col&&report.badColour.push(hi+ri+2),'blue'),flash:g('flash'),barcode:g('barcode').replace(/\.0$/,'').replace(/[^0-9]/g,''),cost:clean(g('cost')),gst:(v=>/^(n|no|false|0|free|gstfree|exempt)/i.test(v)?'n':(/^(y|yes|true|1|gst|taxable)/i.test(v)?'y':''))(g('gst').trim())};
     if(!p.price&&!p.promo&&!p.pct&&!(p.qty&&p.for))report.noPrice++;
     if(p.brand)out.push(p);
   });
@@ -896,9 +1028,9 @@ function updateTools(){
 }
 /* ---------- % off validation ---------- */
 function pctInfo(p){
-  const rrp=num(p.rrp),reg=num(p.price),promo=num(p.promo);
+  const rrp=num(p.rrp),reg=num(p.price),promo=num(p.promo);const vsP=p.vs==='price'&&reg!=null&&promo!=null;
   const hero=promo!=null?promo:(reg!=null?reg:rrp);
-  const base=rrp!=null?rrp:((reg!=null&&promo!=null)?reg:null);
+  const base=vsP?reg:(rrp!=null?rrp:((reg!=null&&promo!=null)?reg:null));
   if(!p.pct||base==null||hero==null||base<=hero) return null;
   const correct=Math.floor((base-hero)/base*100+1e-9);
   return {ok:Math.round(num(p.pct))===correct, c:correct};
@@ -948,6 +1080,7 @@ function renderCards(){
         <div class="f"><span>Our price $</span><input class="i" data-f="price" value="${esc(p.price)}"></div>
         <div class="f"><span>Promo $</span><input class="i" data-f="promo" value="${esc(p.promo)}"></div>
         <div class="f"><span>% off<span class="pctdot"></span></span><input class="i" data-f="pct" value="${esc(p.pct)}"></div>
+        <div class="f"><span>Cost ex GST</span><input class="i" data-f="cost" value="${esc(p.cost||'')}"></div>
         <div class="f"><span>Multibuy qty</span><input class="i" data-f="qty" value="${esc(p.qty)}"></div>
         <div class="f"><span>…for $</span><input class="i" data-f="for" value="${esc(p.for)}"></div>
         <div class="f wide"><span>Flash</span><input class="i" data-f="flash" value="${esc(p.flash)}"></div>
@@ -975,10 +1108,10 @@ function calc(p){
   const hero=promo!=null?promo:(reg!=null?reg:rrp);
   const heroLabel=promo!=null?'Special':'Our Price';
   const mq=num(p.qty),mf=num(p.for),isMulti=mq!=null&&mf!=null;
-  const refs=[];
-  if(rrp!=null) refs.push({l:'RRP',v:rrp,s:(hero!=null&&rrp>hero)});
+  const refs=[];const vsP=p.vs==='price'&&reg!=null&&promo!=null;
+  if(rrp!=null) refs.push({l:'RRP',v:rrp,s:(!vsP&&hero!=null&&rrp>hero)});
   if(reg!=null&&promo!=null) refs.push({l:'Our Price',v:reg,s:(reg>promo)});
-  const base=rrp!=null?rrp:((reg!=null&&promo!=null)?reg:null);
+  const base=vsP?reg:(rrp!=null?rrp:((reg!=null&&promo!=null)?reg:null));
   let save=null;
   if(isMulti&&reg!=null) save=mq*reg-mf; else if(base!=null&&hero!=null&&base>hero) save=base-hero;
   if(save!=null&&save<=0.001) save=null;
@@ -1107,10 +1240,94 @@ function tSwing(p,m){
     <div class="swfoot">${bc}<img class="swmark" src="${LOGO_MARK}" alt=""></div>
   </div></div>`;}
 
+
+/* OFFICIAL label (designer's 16-up template). The colour says what kind of price it is:
+   Regular = light blue, Monthly promotion = dark blue, Everyday low price = yellow,
+   New arrivals = mint, Special promotion = red. */
+function officialKey(p,m){
+  if(OFFICIAL_KEYS.includes(p.colour))return p.colour;
+  if(/\bNEW\b/i.test(p.flash||''))return 'newarrivals';
+  return m.save!=null||m.isMulti||(m.hero==null&&m.pct)?'specialpromotion':'regular';
+}
+function saveMoney(v){const[d,c]=v.toFixed(2).split('.');if(v<1)return `${+c}<sup class="c">¢</sup>`;return `<sup>$</sup>${d}${c!=='00'?`<sup class="c">${c}</sup>`:''}`;}
+function tOfficial(p,m){
+  const key=officialKey(p,m);const T=THEMES[key];
+  const sty=styleVars(Object.assign({},p,{colour:key}));
+  const head=p.flash?p.flash:(T.tag||'');
+  const name=[p.brand,...nameLines(p,m)].filter(Boolean).join(' ');
+  // price in the panel
+  let big='',pre='';
+  if(m.isMulti){pre=`Buy ${m.mq} for`;big=priceInner(m.mf,false);}
+  else if(m.hero!=null)big=priceInner(m.hero,false);
+  const r=[];
+  if(m.isMulti&&m.reg!=null)r.push(`<span>Each</span><s>$${m.reg.toFixed(2)}</s>`);
+  else{const ref=m.refs.find(x=>x.s);if(ref)r.push(`<span>${ref.l==='RRP'?'RRP':'Was'}</span><s>$${ref.v.toFixed(2)}</s>`);}
+  if(m.isMulti&&m.hero!=null&&m.reg==null)r.push(`<em>or $${m.hero.toFixed(2)} each</em>`);
+  const hasSave=state.opt.save&&m.save!=null;
+  // the white part: MORE THAN NN% OFF (rounded down to a 5, so the claim is always true)
+  let more='',pct=null;
+  const ref=m.isMulti&&m.reg!=null?m.mq*m.reg:(m.save!=null&&m.hero!=null?m.hero+m.save:null);
+  if(m.save!=null&&ref){const exact=m.save/ref*100;const f5=Math.floor(exact/5+1e-9)*5;
+    if(exact>=5){pct=f5;more=Math.abs(exact-f5)<0.005?'':'More than';}else{pct=Math.floor(exact);more='';}
+    if(pct<=0)pct=null;}
+  else if(m.pct){pct=m.pct;}
+  const savB=hasSave?`<div class="ofsave"><small>SAVE</small><b class="${m.save>=100||m.save%1>0.001&&m.save>=10?'lng':''}">${saveMoney(m.save)}</b></div>`:'';
+  const unit=state.opt.unit&&m.unit?`<div class="ofunit">${esc(m.unit)}</div>`:'';
+  const offer=(state.opt.offer||'').trim()&&(key==='monthlypromotion'||key==='specialpromotion')?`<div class="ofv">${esc(state.opt.offer.trim())}</div>`:'<div class="ofv"></div>';
+  const bc=state.opt.barcode&&p.barcode?`<div class="l-bc"><svg data-bc="${esc(p.barcode)}"></svg></div>`:'';
+  const low=pct!=null?`${more?`<div class="ofmt" data-shrink="6">${more}</div>`:(hasSave?'<div class="ofmt"></div>':'')}<div class="ofz" data-zone><div class="fit"><span class="auto ofpct" data-frac=".99">${pct}<sup>%</sup>OFF</span></div></div>`
+    :'';
+  if(pct==null&&!hasSave)return tOfficialSingle(p,m,key,sty,head,big,pre,r,unit,bc);
+  const cls=['ticket','official',hasSave?'hassave':'',head?'hashead':''].filter(Boolean).join(' ');
+  return `<div class="${cls}" style="${sty}">${foldStrip()}
+  <div class="ticketmain">
+    <div class="ofp">
+      ${head?`<div class="ofh" data-shrink="6">${esc(head)}</div>`:''}
+      ${name?`<div class="ofn" data-shrink="6">${esc(name)}</div>`:''}
+      <div class="ofrow">
+        <div class="ofpz" data-zone>${pre?`<div class="ofpre">${pre}</div>`:''}${big?`<div class="fit"><span class="auto l-big" data-frac=".98" data-hcap=".36">${big}</span></div>`:''}${unit}</div>
+        ${r.length?`<div class="ofr">${r.join('')}</div>`:(hasSave?'<div class="ofr"></div>':'')}
+      </div>
+      ${savB}
+    </div>
+    <div class="ofb">${low}<div class="offoot">${offer}${bc}<img class="ofmark" src="${LOGO_MARK}" alt=""></div></div>
+  </div></div>`;}
+
+/* One price, no saving: brand-led layout. Colour panel with a tone-on-tone mark, a white card that
+   lifts over it, and a line that says why to buy here (one per official colour, or the user's own). */
+const OF_MSG={regular:['Ask our pharmacist','Expert advice with every visit'],
+  everydaylowprice:['Low price, every day','No waiting for a sale'],
+  newarrivals:['Just landed','New on our shelves'],
+  monthlypromotion:['This month’s pick','Chosen by our pharmacists'],
+  specialpromotion:['Special price','While stocks last']};
+function tOfficialSingle(p,m,key,sty,head,big,pre,r,unit,bc){
+  const own=(state.opt.msg||'').trim();
+  const [m1,m2]=own?own.split('|').map(s=>s.trim()).concat(['']).slice(0,2):(OF_MSG[key]||OF_MSG.regular);
+  const desc=nameLines(p,m).join(' ');
+  const eyebrow=head?`<div class="ofh" data-shrink="6">${esc(head)}</div>`:'';
+  const u=unit?unit.replace('class="ofunit"','class="ofunit pill"'):'';
+  return `<div class="ticket official single${head?' hashead':''}" style="${sty}">${foldStrip()}
+  <div class="ticketmain">
+    <div class="ofp"><i class="ofwm" aria-hidden="true"></i>
+      ${eyebrow}
+      ${p.brand?`<div class="ofbr" data-shrink="6">${esc(p.brand)}</div>`:''}
+      ${desc?`<div class="ofds" data-shrink="5">${esc(desc)}</div>`:''}
+      <div class="ofrow">
+        <div class="ofpz" data-zone>${pre?`<div class="ofpre">${pre}</div>`:''}${big?`<div class="fit"><span class="auto l-big" data-frac=".98" data-hcap=".5">${big}</span></div>`:''}</div>
+        ${r.length?`<div class="ofr">${r.join('')}</div>`:''}
+      </div>
+      ${u}
+    </div>
+    <div class="ofb">
+      <div class="ofz"><div class="ofmsg"><b data-shrink="5">${esc(m1)}</b>${m2?`<span data-shrink="4.5">${esc(m2)}</span>`:''}</div></div>
+      <div class="offoot"><div class="ofv"></div>${bc}<img class="ofmark" src="${LOGO_MARK}" alt=""></div>
+    </div>
+  </div></div>`;}
 function ticketHTML(p){const m=calc(p);
   if(state.design==='classic')return tClassic(p,m);
   if(state.design==='poster')return tPoster(p,m);
   if(state.design==='swing')return tSwing(p,m);
+  if(state.design==='official')return tOfficial(p,m);
   if(state.design==='strip')return tStrip(p,m);
   return tPromo(p,m);}
 
@@ -1180,7 +1397,7 @@ function renderSheets(){clearTimeout(renderTimer);
     catch(e){try{JsBarcode(svg,code,{format:'CODE128',displayValue:true,fontSize:12,height:30,margin:0,background:'transparent'});}catch(_){}}});
   fitAll();
   renderPreflight(expanded.length,pages);
-  $('#pageInfo').textContent=`${expanded.length} tickets · ${pages} page${pages>1?'s':''} · ${per}/A4 · ${({classic:'Promo 1',poster:'Promo 3',swing:'Promo 4',strip:'Shelf 1'})[state.design]||'Promo 2'}`;
+  $('#pageInfo').textContent=`${expanded.length} tickets · ${pages} page${pages>1?'s':''} · ${per}/A4 · ${({classic:'Promo 1',poster:'Promo 3',swing:'Promo 4',official:'Official',strip:'Shelf 1'})[state.design]||'Promo 2'}`;
 }
 
 /* ---------- wiring ---------- */
@@ -1264,12 +1481,12 @@ async function doPrint(){
   if(!w){try{window.print();}catch(e){}return;}
   w.document.open();w.document.write(html);w.document.close();w.focus();
 }
-function normaliseProduct(p){return Object.assign({brand:'',desc:'',size:'',copies:'1',rrp:'',price:'',promo:'',pct:'',qty:'',for:'',colour:'blue',flash:'',barcode:''},p||{});}
+function normaliseProduct(p){return Object.assign({brand:'',desc:'',size:'',copies:'1',rrp:'',price:'',promo:'',pct:'',qty:'',for:'',colour:'blue',flash:'',barcode:'',cost:'',gst:'',vs:''},p||{});}
 const APP_VERSION='1.45',BATCH_VERSION=2,LABL_SITE='https://medicines-r-us.github.io/ticket-studio/';
 function batchData(){return {v:BATCH_VERSION,app:APP_VERSION,design:state.design,size:state.size,frac:state.frac,opt:state.opt,products:state.products};}
 function applyState(d){
   if(d.v&&d.v>BATCH_VERSION)note('Newer batch','This batch was made in a newer version of LABL ('+(d.app||'?')+'). Some settings may not load.');
-  if(d.design&&!['classic','promo','poster','swing','strip'].includes(d.design))d.design='promo';
+  if(d.design&&!['classic','promo','poster','swing','official','strip'].includes(d.design))d.design='promo';
   if(d.size&&!PER[d.size])d.size='medium';
   if(d.design){state.design=d.design;$('#designSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.d===d.design));$('#sizeSeg').classList.toggle('dis',d.design==='strip');}
   if(d.size){state.size=d.size;$('#sizeSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.size===d.size));}
@@ -1370,7 +1587,7 @@ $('#rrpClear').addEventListener('click',async()=>{const ok=await dialog('Forget 
 rrpStatus();
 
 /* ---------- LABL Live: panel layout (tabs, compact label rows, footer) ---------- */
-const DESIGN_NAMES={classic:'Promo 1',promo:'Promo 2',poster:'Promo 3',swing:'Promo 4',strip:'Shelf 1'};
+const DESIGN_NAMES={classic:'Promo 1',promo:'Promo 2',poster:'Promo 3',swing:'Promo 4',official:'Official',strip:'Shelf 1'};
 const PER_LABEL={xlarge:1,large:2,medium:4,small:9,xsmall:16};
 const SAVE_KEY='labl.live.batch';
 $('#pmark').src=LOGO_MARK;
@@ -1500,12 +1717,12 @@ if(!window.LABL_PRELOAD&&!/[#&]b=/.test(location.hash)){let saved=null;try{saved
 if(window.LABL_PRELOAD&&window.LABL_PRELOAD.products&&!window.LABL_PRELOAD.products.length)window.LABL_PRELOAD.products=[];
 
 /* ---------- theme picker ---------- */
-const ALL_TAGS=new Set(THEME_ORDER.map(k=>THEMES[k].tag).filter(Boolean));
+const ALL_TAGS=new Set(Object.keys(THEMES).map(k=>THEMES[k].tag).filter(Boolean));
 function swatch(k){const C=COLOURS[k]||COLOURS.blue;const s=document.createElement('span');s.className='tsw';s.style.background=C.c;s.style.color=C.on;s.textContent='$';
   const i=document.createElement('i');i.style.background=C.acc;s.appendChild(i);return s;}
 function themeButtons(host,keys){host.innerHTML='';keys.forEach(k=>{const b=document.createElement('button');b.dataset.col=k;b.type='button';
   b.append(swatch(k),document.createTextNode(COLOUR_NAMES[k]));b.title=COLOUR_NAMES[k];host.appendChild(b);});}
-themeButtons($('#themeGrid'),['blue',...THEME_ORDER]);themeButtons($('#plainGrid'),COLOUR_ORDER.filter(k=>k!=='blue'));
+themeButtons($('#officialGrid'),OFFICIAL_KEYS);themeButtons($('#themeGrid'),['blue',...THEME_ORDER]);themeButtons($('#plainGrid'),COLOUR_ORDER.filter(k=>k!=='blue'));
 function tagOn(){return $('#themeTag').checked;}
 function syncTag(p){
   if(!p)return;const cur=(p.flash||'').trim().toUpperCase();const mine=!cur||ALL_TAGS.has(cur);
@@ -1521,14 +1738,16 @@ function applyTheme(k){
   renderCards();renderSheets();
   $('#themeMsg').textContent=COLOUR_NAMES[k]+' applied to '+idx.length+' label'+(idx.length===1?'':'s')+'.'+(tagOn()&&tag?' Tag “'+tag+'” added (labels with their own tag keep it).':'');
 }
-['#themeGrid','#plainGrid'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(b)applyTheme(b.dataset.col);}));
+['#officialGrid','#themeGrid','#plainGrid'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(b)applyTheme(b.dataset.col);}));
 function syncThemes(){
   const n=state.selected.size;$('#themeTarget').textContent=n?n+' ticked label'+(n===1?'':'s'):'All labels';
   const cols=new Set((n?[...state.selected].map(i=>state.products[i]).filter(Boolean):state.products).map(p=>p.colour));
   const one=cols.size===1?[...cols][0]:null;
-  document.querySelectorAll('#themeGrid button,#plainGrid button').forEach(b=>{const on=b.dataset.col===one;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  document.querySelectorAll('#officialGrid button,#themeGrid button,#plainGrid button').forEach(b=>{const on=b.dataset.col===one;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
 }
-renderSheets=(orig=>function(){orig();syncThemes();})(renderSheets);
+renderSheets=(orig=>function(){orig();syncThemes();const o=$('#optOffer');if(o&&document.activeElement!==o)o.value=state.opt.offer||'';})(renderSheets);
+$('#optOffer').addEventListener('input',e=>{state.opt.offer=e.target.value;renderSheets();});
+{const mg=$('#optMsg');if(mg){mg.addEventListener('input',e=>{state.opt.msg=e.target.value;renderSheets();});renderSheets=(orig=>function(){orig();if(document.activeElement!==mg)mg.value=state.opt.msg||'';})(renderSheets);}}
 updateTools=(orig=>function(){orig();syncThemes();})(updateTools);
 
 /* switch: add / remove theme tags on every label straight away, and remember the choice */
@@ -1546,6 +1765,181 @@ $('#cards').addEventListener('change',e=>{if(!e.target.classList.contains('colse
   fillRow(card,i);});
 /* bulk "Change selected → Colour" too */
 $('#bulkApply').addEventListener('click',()=>{if($('#bulkField').value!=='colour')return;state.products.forEach(syncTag);refreshCardFlash();renderSheets();});
+/* ==DISCOUNT== ---------- Discount module: type a rule, LABL prices every label ---------- */
+const LD=(function(){
+  const r2=v=>Math.round(v*100)/100;
+  const nm=v=>{const x=parseFloat(String(v==null?'':v).replace(/[^\d.\-]/g,''));return isFinite(x)?x:null;};
+  /* ---- understand what was typed ---- */
+  function parse(raw){
+    let s=String(raw||'').toLowerCase().trim().replace(/,/g,'').replace(/\s+/g,' ');
+    if(!s)return null;
+    const hasDollar=/\$/.test(s);s=s.replace(/\$/g,'');
+    let m;
+    if(/^(clear|remove|none|reset|no discount|full price)$/.test(s))return{kind:'clear',text:'Remove the discount'};
+    if(/^(bogo|b1g1|buy one get one( free)?|2 for 1|two for one)$/.test(s))return{kind:'free',buy:1,get:1,text:'Buy 1 get 1 free (2 for the price of 1)'};
+    if((m=s.match(/^buy (\d+) get (\d+) free$/)))return{kind:'free',buy:+m[1],get:+m[2],text:`Buy ${m[1]} get ${m[2]} free (${+m[1]+ +m[2]} for the price of ${m[1]})`};
+    if((m=s.match(/^(?:buy )?(\d+) (?:for|4) (?:the price of )?(\d+(?:\.\d+)?)$/))){const n=+m[1],v=+m[2];
+      if(!hasDollar&&Number.isInteger(v)&&v<n&&!/\./.test(m[2]))return{kind:'free',buy:v,get:n-v,text:`${n} for the price of ${v}`};
+      return{kind:'multi',n,v,text:`Buy ${n} for $${v.toFixed(2)}`};}
+    if((m=s.match(/^(?:2nd|second) (?:one )?half price$/)))return{kind:'multiPct',n:2,v:25,text:'Second one half price (2 for 1.5 × the price)'};
+    if((m=s.match(/^buy (\d+) (?:save|get) (\d+(?:\.\d+)?) ?%(?: off)?$/)))return{kind:'multiPct',n:+m[1],v:+m[2],text:`Buy ${m[1]}, save ${m[2]}% on the lot`};
+    if((m=s.match(/^(?:cost|cost price) ?(?:\+|plus) ?(\d+(?:\.\d+)?) ?%?$/)))return{kind:'markup',v:+m[1],text:`Cost + ${m[1]}% markup`};
+    if((m=s.match(/^(\d+(?:\.\d+)?) ?% ?(?:gp|margin|gross profit)$/)))return{kind:'gp',v:+m[1],text:`Price for a ${m[1]}% margin`};
+    if(/^half(?: price| off)?$|^50 ?% ?off$/.test(s))return{kind:'pct',v:50,text:'Half price (50% off)'};
+    if((m=s.match(/^(?:save |less |minus |-)?(\d+(?:\.\d+)?) ?(?:%|percent|pc)(?: off)?$/))&&+m[1]>0&&+m[1]<100)return{kind:'pct',v:+m[1],text:`${+m[1]}% off`};
+    if((m=s.match(/^(?:save |less |minus |-)(\d+(?:\.\d+)?)(?: off)?$/))||(m=s.match(/^(\d+(?:\.\d+)?) off$/)))return{kind:'off',v:+m[1],text:`$${(+m[1]).toFixed(2)} off`};
+    if((m=s.match(/^(?:now |= ?|@ ?|price |set )?(\d+(?:\.\d+)?)$/)))return{kind:'price',v:+m[1],text:`Set the price to $${(+m[1]).toFixed(2)}`};
+    return{error:'Not sure what that means. Try 20% · $5 off · 9.99 · 3 for $10 · buy 2 get 1 free · half price · 30% margin.'};
+  }
+  /* ---- price endings: always round DOWN for a discount (the offer is never smaller than promised) ---- */
+  function endDown(v,mode){const c=Math.floor(v*100+1e-6);let o;
+    if(mode==='99')o=Math.floor((c-99)/100)*100+99;
+    else if(mode==='95')o=Math.floor((c-95)/100)*100+95;
+    else if(mode==='4999'){const a=Math.floor((c-99)/100)*100+99,b=Math.floor((c-49)/100)*100+49;o=Math.max(a,b);}
+    else if(mode==='x9')o=Math.floor((c-9)/10)*10+9;
+    else o=c;
+    return o>0?o/100:c/100;}
+  function endUp(v,mode){const c=Math.ceil(v*100-1e-6);let o;
+    if(mode==='99')o=Math.ceil((c-99)/100)*100+99;
+    else if(mode==='95')o=Math.ceil((c-95)/100)*100+95;
+    else if(mode==='4999'){const a=Math.ceil((c-99)/100)*100+99,b=Math.ceil((c-49)/100)*100+49;o=Math.min(a,b);}
+    else if(mode==='x9')o=Math.ceil((c-9)/10)*10+9;
+    else o=c;
+    return o/100;}
+  /* ---- margin ---- */
+  function costInc(p){const c=nm(p.cost);if(c==null||c<=0)return null;return p.gst==='n'?c:c*1.1;}
+  function gpOf(p,unit){const c=nm(p.cost);if(c==null||c<=0||!unit)return null;const ex=p.gst==='n'?unit:unit/1.1;return(ex-c)/ex*100;}
+  /* ---- work out one label ---- */
+  function compute(p,rule,o){
+    o=Object.assign({base:'price',round:'x9',minGp:20,protect:true},o||{});
+    const price=nm(p.price),rrp=nm(p.rrp),ci=costInc(p);
+    const out={notes:[],level:'ok',set:{}};
+    if(!rule||rule.error){out.level='skip';out.notes.push('No discount');return out;}
+    if(rule.kind==='clear'){out.set={promo:'',qty:'',for:'',pct:'',vs:''};out.was=price;out.now=price;out.notes.push('Back to the normal price');return out;}
+    let ref=price!=null?price:rrp; // what a shopper pays today
+    // multibuys
+    if(rule.kind==='multi'||rule.kind==='free'||rule.kind==='multiPct'){
+      if(ref==null){out.level='skip';out.notes.push('No price to work from');return out;}
+      let n,total;
+      if(rule.kind==='multi'){n=rule.n;total=rule.v;}
+      else if(rule.kind==='free'){n=rule.buy+rule.get;total=r2(rule.buy*ref);}
+      else{n=rule.n;total=endDown(n*ref*(1-rule.v/100),o.round);}
+      const unit=total/n;
+      if(unit>=ref-0.004){out.level='skip';out.notes.push(`Not a saving: $${unit.toFixed(2)} each vs $${ref.toFixed(2)}`);return out;}
+      out.set={qty:String(n),for:total.toFixed(2),promo:'',pct:'',vs:''};out.was=ref;out.now=unit;out.multi=`${n} for $${total.toFixed(2)}`;
+      out.save=r2(n*ref-total);out.savePct=(1-unit/ref)*100;out.gp=gpOf(p,unit);
+      if(ci!=null&&unit<ci){out.level=o.protect?'skip':'bad';out.notes.push(o.protect?'Below cost — skipped':'Below cost!');}
+      else if(out.gp!=null&&out.gp<o.minGp){if(o.protect){out.level='skip';out.notes.push(`Only ${out.gp.toFixed(0)}% GP — skipped`);}else{out.level='warn';out.notes.push(`Only ${out.gp.toFixed(0)}% margin`);}}
+      return out;}
+    // single price rules
+    let now=null;
+    if(rule.kind==='markup'||rule.kind==='gp'){
+      if(ci==null){out.level='skip';out.notes.push('No cost price — load from MIRA or add a cost');return out;}
+      const raw=rule.kind==='markup'?ci*(1+rule.v/100):(p.gst==='n'?nm(p.cost):nm(p.cost)*1.1)/(1-rule.v/100);
+      now=endUp(raw,o.round);
+      if(ref!=null&&now>=ref-0.004){out.level='skip';out.notes.push(`Already at that margin or better (would be $${now.toFixed(2)})`);out.gp=gpOf(p,ref);return out;}
+    }else if(rule.kind==='price'){now=r2(rule.v);}
+    else{
+      const base=o.base==='rrp'?(rrp!=null?rrp:price):(price!=null?price:rrp);
+      if(base==null){
+        if(rule.kind==='pct'){out.set={pct:String(rule.v),promo:'',qty:'',for:'',vs:''};out.level='ok';out.range=true;out.notes.push(`No price: prints “${rule.v}% OFF”`);out.savePct=rule.v;return out;}
+        out.level='skip';out.notes.push('No price to work from');return out;}
+      if(o.base==='rrp'&&rrp==null)out.notes.push('No RRP, used our price');
+      const raw=rule.kind==='pct'?base*(1-rule.v/100):base-rule.v;
+      if(raw<=0){out.level='skip';out.notes.push('Discount is bigger than the price');return out;}
+      now=endDown(raw,o.round);
+    }
+    // margin guard: never below cost; optionally keep a minimum margin
+    if(ci!=null&&o.protect&&rule.kind!=='price'){
+      const floor=ci/(1-o.minGp/100);
+      if(now<floor-0.004){const capped=endUp(floor,o.round);
+        if(ref!=null&&capped>=ref-0.004){out.level='skip';out.notes.push(`Can’t discount and keep ${o.minGp}% margin`);out.gp=gpOf(p,ref);return out;}
+        out.notes.push(`Capped at ${o.minGp}% GP`);out.level='warn';now=capped;}
+    }
+    const pays=price!=null?price:rrp;
+    if(pays!=null&&now>=pays-0.004&&rule.kind!=='markup'&&rule.kind!=='gp'){out.level='skip';out.notes.push(`Not cheaper than $${pays.toFixed(2)}`);return out;}
+    const vs=(o.base==='rrp'&&rrp!=null&&['pct','off'].includes(rule.kind))?'rrp':'price';
+    out.set={promo:now.toFixed(2),qty:'',for:'',pct:'',vs};
+    if(price==null&&ref!=null)out.set={price:now.toFixed(2),promo:'',qty:'',for:'',pct:'',vs:''}; // RRP-only label: the new price becomes our price
+    if(vs==='rrp')ref=rrp;
+    out.was=ref;out.now=now;out.save=ref!=null?r2(ref-now):null;out.savePct=ref?(1-now/ref)*100:null;out.gp=gpOf(p,now);
+    if(rrp!=null&&ref!==rrp&&now<rrp)out.vsRrp=(1-now/rrp)*100;
+    if(ci!=null&&now<ci-0.004){out.level='bad';out.notes.unshift('Below cost!');}
+    else if(out.gp!=null&&out.gp<(o.minGp||0)&&out.level==='ok'){out.level='warn';out.notes.push(`Only ${out.gp.toFixed(0)}% margin`);}
+    if(ci==null&&out.level==='ok')out.notes.push('No cost');
+    return out;}
+  return{parse,compute,endDown,endUp,gpOf,costInc,nm};
+})();
+
+/* ---- the panel ---- */
+(function(){
+  const box=$('#discBox');if(!box)return;
+  let undo=null,done='';
+  const opts=()=>({base:$('#dBase').value,round:$('#dRound').value,minGp:Math.max(0,Math.min(90,parseFloat($('#dMinGp').value)||0)),protect:$('#dProtect').checked});
+  try{const s=JSON.parse(localStorage.getItem('labl.discount')||'null');if(s){if(s.base)$('#dBase').value=s.base;if(s.round)$('#dRound').value=s.round;if(s.mark!=null)$('#dMark').value=s.mark;if(s.minGp!=null)$('#dMinGp').value=s.minGp;if(s.protect!=null)$('#dProtect').checked=s.protect;}}catch(e){}
+  const remember=()=>{try{localStorage.setItem('labl.discount',JSON.stringify(Object.assign(opts(),{mark:$('#dMark').value})));}catch(e){}};
+  const targets=()=>state.selected.size?[...state.selected].filter(i=>state.products[i]):state.products.map((_,i)=>i);
+  const nameOf=p=>[p.brand,p.desc,p.size].filter(Boolean).join(' ')||'Label';
+  const $m=v=>v==null?'—':'$'+v.toFixed(2);
+  function preview(){
+    const rule=LD.parse($('#dRule').value),t=targets(),o=opts();
+    $('#dTarget').textContent=state.selected.size?state.selected.size+' ticked label'+(state.selected.size===1?'':'s'):'All labels';
+    const says=$('#dSays');says.className='dsays'+(rule&&rule.error?' err':'');
+    if(!rule){says.className='dsays'+(done?' done':'');says.textContent=done||'Type a discount and LABL works out every price, the saving and the margin.';$('#dPrev').innerHTML='';$('#dSum').textContent='';$('#dApply').disabled=true;return;}
+    if(rule.error){says.textContent=rule.error;$('#dPrev').innerHTML='';$('#dSum').textContent='';$('#dApply').disabled=true;return;}
+    const off=rule.kind==='pct'||rule.kind==='off'?(o.base==='rrp'?' the RRP':' our price'):'';
+    const rd={x9:'ending in 9',99:'ending .99',95:'ending .95','4999':'ending .49 or .99',none:'to the cent'}[o.round];
+    says.textContent=rule.text+off+(['pct','off','multiPct'].includes(rule.kind)?' · rounded down to a price '+rd:'')+(['markup','gp'].includes(rule.kind)?' · rounded up to a price '+rd:'')+' · '+(t.length?t.length+' label'+(t.length===1?'':'s'):'no labels yet');
+    const rows=t.map(i=>({i,p:state.products[i],r:LD.compute(state.products[i],rule,o)}));
+    const tb=rows.map(({i,p,r})=>{
+      const now=r.multi?r.multi:(r.range?r.savePct+'% OFF':$m(r.now));
+      return `<tr class="${r.level}"><td class="dn" title="${esc(nameOf(p))}">${esc(nameOf(p))}</td><td>${$m(r.was)}</td><td><b>${r.level==='skip'?'—':esc(now)}</b></td>`+
+        `<td>${r.level!=='skip'&&r.savePct!=null?Math.floor(r.savePct+1e-9)+'%':''}</td><td>${r.gp!=null&&r.level!=='skip'?r.gp.toFixed(0)+'%':''}</td><td class="dnote">${esc(r.notes.join(' · '))}</td></tr>`;}).join('');
+    $('#dPrev').innerHTML=rows.length?`<table><thead><tr><th>Label</th><th>Now</th><th>New</th><th>Off</th><th title="Gross margin after the discount, ex GST">GP</th><th></th></tr></thead><tbody>${tb}</tbody></table>`:'';
+    const ok=rows.filter(x=>x.r.level!=='skip'),bad=rows.filter(x=>x.r.level==='bad').length,cap=rows.filter(x=>x.r.notes.some(n=>/^Capped/.test(n))).length,sk=rows.length-ok.length;
+    const pc=ok.map(x=>x.r.savePct).filter(v=>v!=null),avg=pc.length?pc.reduce((a,b)=>a+b,0)/pc.length:null;
+    const gps=ok.map(x=>x.r.gp).filter(v=>v!=null),mg=gps.length?Math.min(...gps):null;
+    $('#dSum').textContent=rows.length?`${ok.length} to change`+(avg!=null&&rule.kind!=='clear'?` · avg ${Math.round(avg)}% off`:'')+(mg!=null&&rule.kind!=='clear'?` · lowest margin ${mg.toFixed(0)}%`:'')+(cap?` · ${cap} capped`:'')+(bad?` · ${bad} below cost`:'')+(sk?` · ${sk} skipped`:''):'';
+    $('#dApply').disabled=!ok.length;$('#dApply').textContent=ok.length?'Apply to '+ok.length:'Apply';
+  }
+  let tmr=null;const soon=()=>{clearTimeout(tmr);tmr=setTimeout(preview,120);};
+  $('#dRule').addEventListener('input',()=>{done='';soon();});
+  $('#dRule').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply();}});
+  ['#dBase','#dRound','#dMark','#dProtect','#dMinGp'].forEach(id=>$(id).addEventListener(id==='#dMinGp'?'input':'change',()=>{remember();soon();}));
+  function apply(){
+    const rule=LD.parse($('#dRule').value);if(!rule||rule.error)return;const o=opts(),mark=$('#dMark').value;
+    undo=JSON.parse(JSON.stringify(state.products));
+    let n=0;targets().forEach(i=>{const p=state.products[i];const r=LD.compute(p,rule,o);if(r.level==='skip')return;
+      Object.assign(p,r.set);n++;
+      if(rule.kind==='clear'){if(OFFICIAL_KEYS.includes(p.colour)&&p.colour!=='regular'){p.colour='regular';if(typeof syncTag==='function')syncTag(p);}}
+      else if(mark){p.colour=mark;if(typeof syncTag==='function')syncTag(p);}});
+    renderCards();renderSheets();remember();
+    $('#dUndo').hidden=false;
+    done=(rule.kind==='clear'?'✓ Discount removed from ':'✓ '+rule.text+' applied to ')+n+' label'+(n===1?'':'s')+'. Check the preview, or Undo.';
+    $('#dRule').value='';preview();
+  }
+  $('#dApply').addEventListener('click',apply);
+  $('#dUndo').addEventListener('click',()=>{if(!undo)return;state.products=undo.map(normaliseProduct);undo=null;$('#dUndo').hidden=true;renderCards();renderSheets();preview();done='Undone — labels are back as they were.';preview();});
+  $('#dClear').addEventListener('click',()=>{$('#dRule').value='clear';preview();});
+  $('#dOffer').addEventListener('input',e=>{state.opt.offer=e.target.value;const o=$('#optOffer');if(o)o.value=e.target.value;renderSheets();});
+  renderSheets=(orig=>function(){orig();const o=$('#dOffer');if(o&&document.activeElement!==o)o.value=state.opt.offer||'';if(document.activeElement!==$('#dRule'))soon();})(renderSheets);
+  updateTools=(orig=>function(){orig();soon();})(updateTools);
+  /* a label's own Promo $ / % off boxes understand discounts too: “20%”, “-5”, “3 for 10” … */
+  $('#cards').addEventListener('change',e=>{
+    const f=e.target.dataset&&e.target.dataset.f;if(f!=='promo'&&f!=='pct')return;
+    const card=e.target.closest('.card');const i=[...$('#cards').children].indexOf(card);const p=state.products[i];if(!p)return;
+    const v=e.target.value.trim();if(!v)return;
+    let rule=null;
+    if(f==='pct'){if(LD.nm(p.price)==null&&LD.nm(p.rrp)==null)return;const x=LD.nm(v);if(x==null||x<=0||x>=100)return;rule={kind:'pct',v:x};}
+    else{if(/^\$?\d+(\.\d+)?$/.test(v))return;rule=LD.parse(v);if(!rule||rule.error||rule.kind==='clear')return;}
+    const r=LD.compute(p,rule,opts());
+    if(r.level==='skip'){e.target.value=f==='pct'?v:'';p[f]=e.target.value;card.title=r.notes.join(' · ');return;}
+    Object.assign(p,r.set);renderCards();renderSheets();
+  });
+  window.LABLDiscount={parse:LD.parse,compute:LD.compute,applyAll(rule,o,mark){done='';$('#dRule').value=rule;if(o){if(o.base)$('#dBase').value=o.base;if(o.round)$('#dRound').value=o.round;if(o.minGp!=null)$('#dMinGp').value=o.minGp;if(o.protect!=null)$('#dProtect').checked=!!o.protect;}if(mark!=null)$('#dMark').value=mark;preview();apply();return done;}};
+  preview();
+})();
+/* ==/DISCOUNT== */
 
 $('#egCsv2').addEventListener('click',()=>$('#egCsv').click());
 $('#loadBatch2').addEventListener('click',()=>$('#loadBatch').click());
@@ -1575,7 +1969,7 @@ renderCards=(orig=>function(){orig();$('#startBox').hidden=state.products.length
     </ul>
     <h3>2 · Design</h3>
     <ul>
-      <li><b>Promo 1</b> clean outline · <b>Promo 2</b> colour panel · <b>Promo 3</b> campaign card with SAVE bar · <b>Promo 4</b> swing tag from the brand guide · <b>Shelf 1</b> 44 strips per page.</li>
+      <li><b>Promo 1</b> clean outline · <b>Promo 2</b> colour panel · <b>Promo 3</b> campaign card with SAVE bar · <b>Promo 4</b> swing tag from the brand guide · <b>Official</b> colour-coded label (light blue regular, dark blue monthly, yellow everyday low price, mint new arrivals, red special) · <b>Shelf 1</b> 44 strips per page.</li>
       <li><b>Theme</b>: Gondola End, Black Friday, Christmas, Clearance, New Stock… recolours every label (or just the ticked ones) and adds the matching tag.</li>
       <li>Labels per page: 1, 2, 4, 9 or 16. % OFF and SAVE are worked out from the prices, so a wrong % can’t print.</li>
     </ul>
